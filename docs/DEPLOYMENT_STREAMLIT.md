@@ -6,7 +6,9 @@ Dokumen ini mencatat persiapan dan pelaksanaan deployment dari folder `D:\Semest
 
 Target: **Streamlit Community Cloud**, aplikasi untuk diakses publik, sumber disimpan pada repositori privat [dekca445/kakaoscan](https://github.com/dekca445/kakaoscan). Entry point: **app.py**. Branch: **main**. Python yang dipilih saat membuat aplikasi: **3.11**.
 
-Status sesi deployment: **izin repositori privat telah diberikan pemilik akun; build Community Cloud dimulai pada 27 Desember 2026, 08:10:50 UTC**. Alamat yang dibuat: **https://kakaoscan.streamlit.app/**. Saat pencatatan awal build, halaman menampilkan “Your app is in the oven”; klasifikasi dan akses publik belum dinyatakan lulus. Commit sumber awal: `9d95c6d5e4316ec29880942e7e9329fdb619ee67`; branch deployment berisi commit `d329f0393bf54f18f83e8e852607f76400a70153` saat build dimulai.
+Status akhir: **aplikasi online dan dapat diakses publik di https://kakaoscan.streamlit.app/**. Tiga foto contoh berhasil diklasifikasikan melalui UI cloud; PDF/CSV, riwayat, video, dan navigasi telah diperiksa. Sumber GitHub tetap privat. Batas pengujian unggahan dan kamera dijelaskan pada bagian 12.
+
+Build dimulai pada 27 Desember 2026, 08:10:50 UTC. Commit sumber awal: `9d95c6d5e4316ec29880942e7e9329fdb619ee67`; branch berisi `d329f0393bf54f18f83e8e852607f76400a70153` saat build pertama. Perbaikan media: `c03e9c4`; perbaikan toolbar Cloud: `026dd42`. Commit dokumentasi setelahnya tidak mengubah pipeline aplikasi.
 
 ## 2. Memeriksa versi aplikasi
 
@@ -122,9 +124,14 @@ Riwayat pemeriksaan bersifat sementara per sesi. Jangan mengandalkan riwayat bro
 | Memeriksa akses privat | Streamlit menyatakan belum memiliki akses ke repositori privat; pesan formulir “This repository does not exist” muncul karena akses tersebut belum tersedia |
 | Membuka permintaan OAuth | Halaman GitHub “Streamlit is requesting additional permissions” terbuka; tombol Authorize streamlit belum ditekan oleh agent |
 | Izin privat sesudah persetujuan | Pemilik akun mengonfirmasi Authorize streamlit; repositori `dekca445/kakaoscan` muncul dan dapat dipilih pada formulir |
-| Build Community Cloud | Dimulai 27 Desember 2026, 08:10:50 UTC; provisioning machine dan manager terlihat pada log |
-| Uji klasifikasi cloud | Belum dijalankan |
-| Alamat deployment | `https://kakaoscan.streamlit.app/`; akses publik dan keberhasilan aplikasi masih perlu diperiksa |
+| Build Community Cloud | Berhasil startup; Python 3.11.18, Streamlit 1.52.2, TensorFlow CPU 2.20.0 terkonfirmasi pada log |
+| Perbaikan media | URL relatif diperbarui; foto editorial, foto panduan, thumbnail riwayat, dan video termuat pada Cloud |
+| Regresi terbaru | Windows: 18 passed, 3 warnings (47,55 detik). Linux: 18 passed, 3 warnings (12,40 detik), pip check dan motion lulus |
+| Uji klasifikasi cloud | Healthy `90ef1683677a`; Black Pod Rot `01cd1eeaa51a`; Pod Borer `8ef12d857150` |
+| PDF/CSV cloud | PDF satu halaman dan CSV satu baris untuk Healthy berhasil diunduh dan diperiksa; ID serta referensi PDF sesuai |
+| Riwayat cloud | Tiga catatan, masing-masing satu per kondisi; tiga thumbnail termuat dan hasil Healthy dapat dibuka kembali |
+| Akses publik | Toggle Make this app public terlihat aktif; HTTP dengan cookie jar baru tanpa kredensial pemilik mendapat 200 untuk root, frame aplikasi, dan health (`ok`) |
+| Alamat deployment | **https://kakaoscan.streamlit.app/** |
 
 ## Referensi resmi
 
@@ -177,6 +184,63 @@ Perbaikan deployment:
 2. Terapkan helper pada foto editorial/panduan, video 720p/1080p, dan thumbnail riwayat yang dibuat lewat custom HTML. Widget media native Streamlit tetap memakai mekanismenya sendiri.
 3. Ubah alamat font, poster, dan latar CSS dari `/app/static/...` menjadi `app/static/...`. Poster elemen video juga memakai alamat relatif.
 4. Tambahkan regresi URL untuk localhost, frame Cloud, dan base path khusus, serta pemeriksaan sumber/poster video. Di Cloud, `media/<hash>.jpg` kini ditujukan agar terselesaikan menjadi `/~/+/media/<hash>.jpg`; pada localhost tetap `/media/<hash>.jpg`.
-5. Uji kode, push perubahan ke branch `main`, lalu periksa pemuatan media setelah Cloud mengambil pembaruan. Hasil aktual dicatat setelah pengujian selesai.
+5. Uji kode, push perubahan ke branch `main`, lalu periksa pemuatan media setelah Cloud mengambil pembaruan. Hasil: **18 passed, 3 warnings** di Windows; commit `c03e9c4` dikirim dan foto/video terbukti termuat di Cloud.
 
 Screenshot temuan awal: `artifacts/deployment/cloud-media-before.jpg`. Sepuluh berkas inti/model/evaluasi/layanan tetap sesuai checksum baseline; perbaikan hanya menyentuh pengalamatan aset pada lapisan tampilan.
+
+Pemeriksaan Linux diulang melalui [GitHub Actions 52073273542](https://github.com/dekca445/kakaoscan/actions/runs/52073273542) pada commit `c03e9c40c9eb52491582cb0997f5f1201216d0dd`. Run sukses: **18 passed, 3 warnings dalam 12,40 detik**, `pip check` dan motion lulus. Log disimpan pada `artifacts/deployment/media_fix_actions_job.log`. Peringatan tetap berasal dari deprecation interpreter TensorFlow Lite.
+
+Pada layar 390 × 844 ditemukan toolbar bawaan Cloud (Share dan ikon lain) menutupi tombol navigasi. Aplikasi sudah mempunyai navigasi sendiri, sehingga header bawaan disembunyikan melalui `components/usability.css`; panel **Manage app** milik Cloud tetap tersedia untuk pengelolaan. Setelah commit `026dd42`, menu ponsel bebas overlay. Perubahan CSS ini diperiksa langsung di browser, tanpa mengulang tes model yang sama.
+
+## 12. Pengujian aplikasi online
+
+### Beranda dan media
+
+- Video desktop 1080p dan ponsel 720p berhasil diputar otomatis tanpa suara: `readyState=4`, `paused=false`, dan kelas kesiapan video aktif. Poster menggunakan alamat di dalam frame aplikasi.
+- Foto editorial teramati mempunyai lebar asli 1.400 piksel; foto panduan 1.080 piksel. Ketiga thumbnail riwayat termuat pada lebar asli 850 piksel.
+- Native image pada tab Dataset & Audit berhasil memuat bukti augmentasi notebook. Halaman Evaluasi dan Tentang Kami dibuka tanpa exception UI.
+- Pemeriksaan ini memastikan media berhasil pada sesi cloud normal; tidak mengulang simulasi jaringan lambat, reduced-motion, atau seluruh matriks layout sebelumnya.
+
+### Klasifikasi, laporan, dan riwayat
+
+1. Buka **Deteksi Buah → Coba contoh**.
+2. Pilih **Healthy**, lalu **Periksa Buah**. Hasil: Healthy, ID `90ef1683677a`.
+3. Tekan **Unduh PDF** dan **Unduh CSV**. File benar-benar terunduh melalui kontrol browser.
+4. Pilih dan periksa **Black Pod Rot** dan **Pod Borer**. Hasil masing-masing sesuai foto contoh, dengan ID `01cd1eeaa51a` dan `8ef12d857150`.
+5. Buka **Riwayat Deteksi**: tampil **3 dari 3 pemeriksaan**, satu per kondisi. Ketiga thumbnail berhasil dimuat.
+6. Tekan **Buka** pada catatan Healthy; detail menampilkan kembali ID `90ef1683677a`.
+
+PDF Healthy satu halaman memuat nama foto, ID hasil, dan referensi ICCO yang dipertahankan. CSV satu baris memuat ID dan label sama. Ketiga decision score Healthy pada CSV cloud identik dengan baseline lokal (selisih absolut 0 untuk ketiganya). Salinan unduhan dan hasil pemeriksaan tersedia di `artifacts/deployment/exports/` dan `cloud_export_verification.json`.
+
+Foto contoh berasal dari dataset yang disediakan pengguna. Pengujian ini membuktikan alur klasifikasi dan ekspor berjalan di cloud; tidak menjadi pengukuran akurasi baru. Angka penelitian tetap 95,69% dan macro F1 94,75% dari notebook.
+
+### Akses publik
+
+1. Sebelum header bawaan disembunyikan, buka **Share**. Checkbox **Make this app public** sudah aktif; agent tidak mengubahnya atau mengirim undangan email.
+2. Jalankan pemeriksaan HTTP dengan cookie jar awal kosong, tanpa cookie Chrome pemilik dan tanpa header Authorization. Root `/`, frame `/~/+/`, dan `/~/+/_stcore/health` mengembalikan **200**; health berisi **ok**. Cookie anonim dari layanan ditangani seperti browser biasa.
+3. Probe awal yang sama sekali tidak menyimpan cookie menerima redirect 303 pada root. Dengan cookie jar baru, root kembali 200 pada domain aplikasi tanpa berpindah ke halaman login. Hasil ini dicatat di `anonymous_http_check.json` dan `anonymous_browser_http_check.json`.
+4. Poster dan font Inter mengembalikan 200 saat diminta melalui path frame. Pengujian akses anonim ini bersifat HTTP; tidak mengklaim sesi browser anonim interaktif lengkap sudah diuji.
+
+### Desktop dan ponsel
+
+Browser diperiksa pada desktop 1366 × 768 dan ponsel emulasi 390 × 844. Keenam tujuan navigasi ponsel berhasil dibuka, menu menutup setelah pemilihan, nol exception UI, dan tidak ditemukan overflow horizontal halaman pada keenam state tersebut. Pemilih Edukasi mulai y=359,83 px; foto terpilih berhasil dimuat. Viewport browser dikembalikan setelah pengujian.
+
+### Batas unggahan dan kamera
+
+Pengujian unggahan `healthy.jpg` melalui ekstensi Chrome sempat dicoba, tetapi pengiriman file tertahan sebelum unggahan karena ekstensi belum diberi **Allow access to file URLs**. Pengaturan ekstensi tidak diubah oleh agent. Karena itu, pengujian upload UI cloud belum dinyatakan lulus; pengujian klasifikasi cloud yang selesai memakai tiga contoh lokal aplikasi. Kamera fisik dan izin kamera pada perangkat pengguna juga belum diuji.
+
+Petunjuk alat bila pemilik ingin mengaktifkan unggahan otomatis di sesi QA berikutnya:
+
+> To enable file upload, open chrome://extensions, click Details under the ChatGPT browser extension, and enable "Allow access to file URLs." See [here](https://developers.openai.com/codex/app/chrome-extension#upload-files) for details.
+
+### Arsip bukti
+
+- `artifacts/deployment/cloud_validation.json`: observasi video, riwayat, navigasi, tampilan, dan batas uji.
+- `cloud-home-desktop.jpg`, `cloud-home-mobile.jpg`, `cloud-education-mobile.jpg`, `cloud-detection-result.jpg`: screenshot cloud.
+- `cloud-sharing.jpg`: status checkbox berbagi pada saat diperiksa.
+- `cloud-build-complete.txt`: panel log startup.
+- `cloud_export_verification.json`, `exports/cloud_healthy.pdf`, `exports/cloud_healthy.csv`: pemeriksaan laporan.
+- `anonymous_browser_http_check.json`: akses tanpa sesi pemilik.
+- `media_fix_actions_status.json`, `media_fix_actions_job.log`: hasil Linux terbaru.
+
+Arsip bukti disimpan lokal dan dikecualikan dari Git; sumber aplikasi dan dokumentasi ini dikirim ke repositori privat. Riwayat hasil tetap per sesi, sehingga pengguna perlu mengunduh laporan bila ingin menyimpannya.

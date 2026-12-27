@@ -123,8 +123,10 @@ Audit, hasil uji responsif, dan batas verifikasi ada di `REFINEMENT_UI.md`. Scre
 
 Revisi setelah QA eksternal: nama kondisi Healthy / Black Pod Rot / Pod Borer, sumber bacaan hanya pada PDF/internal, feedback klik dan transisi route, fokus hasil/panduan, kontras teks, grid riwayat ponsel, poster hingga video siap, serta footer tanpa strip bawah. Hasil dan batas retest terbaru ada di `docs/RETEST_UI_UX.md`; bukti terstruktur pada `artifacts/qa_revision/`.
 
-Revisi 03 setelah audit kontrol/bahasa: menu ponsel memakai enam tombol dalam popover, Edukasi memakai satu pemilih tiga kondisi dan satu foto, contoh deteksi hanya lewat thumbnail, riwayat pendek lebih ringkas, serta pilihan model/tahap training memakai radio. Hasil terakhir: 16 tes lulus; retest dan batas pemeriksaan ada di `docs/RETEST_UI_UX_LANJUTAN.md`, dengan bukti di `artifacts/qa_usability_03/`. Model dan pipeline tetap sama; belum dilakukan deployment.
+Revisi 03 setelah audit kontrol/bahasa: menu ponsel memakai enam tombol dalam popover, Edukasi memakai satu pemilih tiga kondisi dan satu foto, contoh deteksi hanya lewat thumbnail, riwayat pendek lebih ringkas, serta pilihan model/tahap training memakai radio. Pada tahap itu 16 tes lulus; retest dan batas pemeriksaan ada di `docs/RETEST_UI_UX_LANJUTAN.md`, dengan bukti di `artifacts/qa_usability_03/`. Model dan pipeline tetap sama. Deployment berikutnya dicatat pada bagian berikut.
 
 ## Deployment
 
 Langkah dan status deployment dicatat pada [docs/DEPLOYMENT_STREAMLIT.md](docs/DEPLOYMENT_STREAMLIT.md). Targetnya Streamlit Community Cloud dengan Python 3.11 dan entry point `app.py`. Linux menggunakan paket `tensorflow-cpu` versi 2.20.0; platform lainnya tetap menggunakan TensorFlow 2.20.0. Folder QA, environment lokal, footage mentah, dan secrets tidak diperlukan dalam sumber deployment.
+
+Aplikasi online: **https://kakaoscan.streamlit.app/**. Startup cloud, tiga klasifikasi contoh, PDF/CSV, riwayat, media Beranda, dan navigasi telah diperiksa. Regresi terbaru: 18 tes lulus di Windows dan Linux. URL custom HTML/CSS mengikuti path frame Cloud; header bawaan disembunyikan agar tidak menutupi navigasi ponsel. Rincian bukti dan batas uji unggahan/kamera ada pada dokumentasi deployment.
