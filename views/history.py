@@ -9,6 +9,7 @@ from components.common import section_title, go, focus_on
 from components.editorial import metric
 from components.content import SOURCE_NAMES
 from components.icons import icon
+from components.media import relative_media_url
 from config.settings import CLASSES, NAMES, COLORS
 from services.history import remove_result, clear_history
 from services.reports import results_csv
@@ -89,7 +90,7 @@ def render() -> None:
         with left:
             for record in filtered:
                 stamp=datetime.fromisoformat(record["checked_at"]).strftime("%d.%m.%Y · %H:%M")
-                image=get_instance().media_file_mgr.add(record["preview"],"image/jpeg","history-"+record["id"])
+                image=relative_media_url(get_instance().media_file_mgr.add(record["preview"],"image/jpeg","history-"+record["id"]))
                 with st.container(key="history_record_"+record["id"]):
                     body,action=st.columns([5,1],gap="small",vertical_alignment="center")
                     body.html(f'<div class="history-row"><img src="{escape(image,quote=True)}" alt="{escape(record["filename"],quote=True)}"><div><strong>{escape(record["filename"])}</strong><small>{stamp}<br>{escape(SOURCE_NAMES.get(record["source"],record["source"]))}</small></div><span class="history-class">{NAMES[record["label"]]}</span></div>')

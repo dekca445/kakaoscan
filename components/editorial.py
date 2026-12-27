@@ -7,6 +7,7 @@ import streamlit as st
 from streamlit.runtime import get_instance
 
 from components.icons import icon
+from components.media import relative_media_url
 from config.settings import ROOT, CLASSES, NAMES, COLORS, LIMITATION
 
 CONDITIONS = {
@@ -23,7 +24,7 @@ def _asset_bytes(path: str, modified: int) -> bytes:
 
 def media_url(path: Path) -> str:
     mime=mimetypes.guess_type(path.name)[0] or "image/jpeg"
-    return get_instance().media_file_mgr.add(_asset_bytes(str(path),path.stat().st_mtime_ns),mime,"editorial-"+path.as_posix())
+    return relative_media_url(get_instance().media_file_mgr.add(_asset_bytes(str(path),path.stat().st_mtime_ns),mime,"editorial-"+path.as_posix()))
 
 
 def photo(path: Path, alt: str, *, kind: str = "", caption: str = "", parallax: bool = False) -> None:

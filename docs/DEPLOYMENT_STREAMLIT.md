@@ -6,7 +6,7 @@ Dokumen ini mencatat persiapan dan pelaksanaan deployment dari folder `D:\Semest
 
 Target: **Streamlit Community Cloud**, aplikasi untuk diakses publik, sumber disimpan pada repositori privat [dekca445/kakaoscan](https://github.com/dekca445/kakaoscan). Entry point: **app.py**. Branch: **main**. Python yang dipilih saat membuat aplikasi: **3.11**.
 
-Status sesi deployment: **login Streamlit berhasil; menunggu persetujuan tambahan akses repositori privat di GitHub, aplikasi belum online**. Commit sumber awal: `9d95c6d5e4316ec29880942e7e9329fdb619ee67`. URL publik, hasil build, dan pemeriksaan cloud dicatat setelah tersedia.
+Status sesi deployment: **izin repositori privat telah diberikan pemilik akun; build Community Cloud dimulai pada 27 Desember 2026, 08:10:50 UTC**. Alamat yang dibuat: **https://kakaoscan.streamlit.app/**. Saat pencatatan awal build, halaman menampilkan “Your app is in the oven”; klasifikasi dan akses publik belum dinyatakan lulus. Commit sumber awal: `9d95c6d5e4316ec29880942e7e9329fdb619ee67`; branch deployment berisi commit `d329f0393bf54f18f83e8e852607f76400a70153` saat build dimulai.
 
 ## 2. Memeriksa versi aplikasi
 
@@ -117,13 +117,14 @@ Riwayat pemeriksaan bersifat sementara per sesi. Jangan mengandalkan riwayat bro
 | Resolver wheel Linux | Dry-run selesai tanpa konflik; tidak sama dengan instalasi/eksekusi Linux |
 | GitHub Actions Linux | Run `52050223012` sukses pada commit `a1de36f`: 16 passed, 3 warnings (13,36 detik), pip check dan motion lulus |
 | Membuka formulir deployment | Create app → Deploy from repo berhasil dibuka |
-| Mengisi sumber dan URL | `dekca445/kakaoscan`, `main`, `app.py`; nama `kakaoscan` dinyatakan tersedia saat diperiksa, belum direservasi/deploy |
-| Memilih Python | Python 3.11 dipilih dan disimpan; isian perlu diperiksa kembali setelah kembali dari otorisasi |
+| Mengisi sumber dan URL | `dekca445/kakaoscan`, `main`, `app.py`; subdomain `kakaoscan` diterima saat Deploy dijalankan |
+| Memilih Python | Setelah otorisasi dan pemulihan Chrome, Python 3.11 dipilih ulang, nilainya diverifikasi, lalu disimpan |
 | Memeriksa akses privat | Streamlit menyatakan belum memiliki akses ke repositori privat; pesan formulir “This repository does not exist” muncul karena akses tersebut belum tersedia |
 | Membuka permintaan OAuth | Halaman GitHub “Streamlit is requesting additional permissions” terbuka; tombol Authorize streamlit belum ditekan oleh agent |
-| Build Community Cloud | Belum dijalankan |
+| Izin privat sesudah persetujuan | Pemilik akun mengonfirmasi Authorize streamlit; repositori `dekca445/kakaoscan` muncul dan dapat dipilih pada formulir |
+| Build Community Cloud | Dimulai 27 Desember 2026, 08:10:50 UTC; provisioning machine dan manager terlihat pada log |
 | Uji klasifikasi cloud | Belum dijalankan |
-| URL publik | Belum tersedia |
+| Alamat deployment | `https://kakaoscan.streamlit.app/`; akses publik dan keberhasilan aplikasi masih perlu diperiksa |
 
 ## Referensi resmi
 
@@ -149,4 +150,33 @@ Pada 27 Desember 2026, pemilik akun mengonfirmasi sudah login. Dashboard **dekca
 
 Sesudah otorisasi selesai dan kembali ke Streamlit, pilih kembali workspace `dekca445`, lalu periksa/isi ulang repository `dekca445/kakaoscan`, branch `main`, file `app.py`, subdomain yang tersedia, serta Python **3.11**. Formulir dapat direset setelah perpindahan workspace atau proses koneksi akun. Jalankan build hanya setelah repository berhasil terbaca; lanjutkan pengujian klasifikasi cloud dan pengaturan akses publik sesuai bagian 5–6.
 
-Password, kode verifikasi, token, dan nilai OAuth sementara tidak disalin ke dokumentasi atau perlu dikirim lewat chat. Pada titik ini **build belum dimulai, belum ada URL publik aktif, dan belum ada hasil uji klasifikasi cloud**.
+Password, kode verifikasi, token, dan nilai OAuth sementara tidak disalin ke dokumentasi atau perlu dikirim lewat chat. Bagian ini mencatat titik pemeriksaan sebelum persetujuan; kelanjutannya ada di bagian berikut.
+
+## 10. Menjalankan build setelah otorisasi
+
+1. Pemilik akun mengonfirmasi telah menekan **Authorize streamlit** dan kembali ke Streamlit.
+2. Sambungan Chrome sempat terputus ketika browser ditutup. Setelah pemilik memulihkan Chrome, dashboard Streamlit tetap login pada workspace **dekca445**. Tidak perlu mengulangi pemberian izin GitHub.
+3. Buka **Create app → Deploy from repo**. Isi Repository `dekca445/kakaoscan`; kali ini opsi repositori muncul dan berhasil dipilih. Branch otomatis menjadi `main`.
+4. Isi Main file path `app.py` dan App URL `kakaoscan`. Tidak ada lagi pesan repository/branch/file tidak tersedia; tombol **Deploy** aktif.
+5. Buka **Advanced settings**. Default kembali terlihat **3.14**, sehingga dipilih ulang **3.11**, nilainya diperiksa sebelum menekan **Save**. Secrets tetap kosong.
+6. Periksa kembali repository, branch, path, dan subdomain. Tekan **Deploy** satu kali.
+7. Browser berpindah ke **https://kakaoscan.streamlit.app/** dan menampilkan **Your app is in the oven**. Buka **Manage app** untuk memantau log.
+8. Log awal mencatat **Provisioning machine**, **Preparing system**, dan **Spinning up manager process** pada **08:10:50 UTC, 27 Desember 2026**. Identitas sumber pada panel adalah `dekca445/kakaoscan/main/app.py`.
+
+Bukti awal log disimpan lokal di `artifacts/deployment/cloud-build-initial.txt`. Build yang dimulai belum dianggap aplikasi berhasil; hasil build, pengaturan akses publik, dan pengujian fungsi dilanjutkan setelah startup selesai.
+
+## 11. Pemeriksaan startup dan penyesuaian media Cloud
+
+Startup berhasil menampilkan Beranda. Log yang dibaca melalui **Manage app** mengonfirmasi Python **3.11.18**, Streamlit **1.52.2**, TensorFlow CPU **2.20.0**, serta instalasi dependency melalui `uv`. Salinan panel tersedia di `artifacts/deployment/cloud-build-complete.txt`. Cap waktu provisioning dan baris instalasi pada panel tidak berurutan; durasi build tidak dihitung dengan mengurangkan cap waktu tersebut.
+
+Pada pemeriksaan browser ditemukan foto editorial gagal dimuat dan video belum siap. Aplikasi Cloud berada di frame dengan URL `/~/+/`, sedangkan custom HTML/CSS semula memakai alamat yang dimulai dari root domain, seperti `/media/<hash>.jpg` dan `/app/static/hero-poster.jpg`. Alamat tersebut tidak mengikuti jalur frame aplikasi.
+
+Perbaikan deployment:
+
+1. Tambahkan `components/media.py` untuk menghasilkan alamat media relatif terhadap dokumen aplikasi, sekaligus menangani konfigurasi `server.baseUrlPath` bila digunakan.
+2. Terapkan helper pada foto editorial/panduan, video 720p/1080p, dan thumbnail riwayat yang dibuat lewat custom HTML. Widget media native Streamlit tetap memakai mekanismenya sendiri.
+3. Ubah alamat font, poster, dan latar CSS dari `/app/static/...` menjadi `app/static/...`. Poster elemen video juga memakai alamat relatif.
+4. Tambahkan regresi URL untuk localhost, frame Cloud, dan base path khusus, serta pemeriksaan sumber/poster video. Di Cloud, `media/<hash>.jpg` kini ditujukan agar terselesaikan menjadi `/~/+/media/<hash>.jpg`; pada localhost tetap `/media/<hash>.jpg`.
+5. Uji kode, push perubahan ke branch `main`, lalu periksa pemuatan media setelah Cloud mengambil pembaruan. Hasil aktual dicatat setelah pengujian selesai.
+
+Screenshot temuan awal: `artifacts/deployment/cloud-media-before.jpg`. Sepuluh berkas inti/model/evaluasi/layanan tetap sesuai checksum baseline; perbaikan hanya menyentuh pengalamatan aset pada lapisan tampilan.
