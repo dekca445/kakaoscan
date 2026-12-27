@@ -40,7 +40,7 @@ Resolver `pip` juga dijalankan dalam mode **dry-run** terhadap wheel Linux x86_6
 
 Workflow `.github/workflows/verify-deployment.yml` disiapkan untuk pemeriksaan Linux sebenarnya di GitHub Actions (Ubuntu 22.04, Python 3.11). Workflow memasang requirements runtime/dev, menjalankan `pip check`, seluruh tes, dan harness motion. Pemicu bersifat manual (**workflow_dispatch**) agar perubahan dokumentasi tidak menjalankan tes ulang secara otomatis. Hasil run dicatat setelah tersedia.
 
-Run pertama sudah dimulai: [GitHub Actions 52050223012](https://github.com/dekca445/kakaoscan/actions/runs/52050223012), commit `a1de36f56fdc5ddc147a7afdf93b1d8a4bcacf40`. Pemeriksaan terakhir: checkout dan setup Python berhasil; instalasi dependency masih berjalan. Status ini **belum PASS**. Untuk menjalankan lagi, buka tab Actions repositori, pilih **Verify Streamlit deployment**, lalu **Run workflow** pada branch main.
+Run pertama **berhasil**: [GitHub Actions 52050223012](https://github.com/dekca445/kakaoscan/actions/runs/52050223012), commit `a1de36f56fdc5ddc147a7afdf93b1d8a4bcacf40`. Instalasi dependency dan `pip check` lulus; log Linux mencatat **16 passed, 3 warnings dalam 13,36 detik**, diikuti harness motion yang lulus. Salinan log lokal: `artifacts/deployment/linux_actions_job.log`. Ini verifikasi pada runner Linux, bukan hasil build Community Cloud. Untuk menjalankan lagi, buka tab Actions repositori, pilih **Verify Streamlit deployment**, lalu **Run workflow** pada branch main.
 
 Tidak memerlukan `packages.txt` untuk alur runtime saat ini: video sudah berupa MP4 siap tayang, sehingga FFmpeg tidak dijalankan oleh aplikasi. Tidak memerlukan API key atau `secrets.toml` untuk klasifikasi model lokal.
 
@@ -115,7 +115,7 @@ Riwayat pemeriksaan bersifat sementara per sesi. Jangan mengandalkan riwayat bro
 | Membuat repositori | Selesai: `https://github.com/dekca445/kakaoscan`, privat |
 | Push branch main | Selesai; commit lokal dan remote sama: `9d95c6d5e4316ec29880942e7e9329fdb619ee67` |
 | Resolver wheel Linux | Dry-run selesai tanpa konflik; tidak sama dengan instalasi/eksekusi Linux |
-| GitHub Actions Linux | Run `52050223012` berjalan pada commit `a1de36f`; belum ada kesimpulan akhir |
+| GitHub Actions Linux | Run `52050223012` sukses pada commit `a1de36f`: 16 passed, 3 warnings (13,36 detik), pip check dan motion lulus |
 | Build Community Cloud | Belum dijalankan |
 | Uji klasifikasi cloud | Belum dijalankan |
 | URL publik | Belum tersedia |
