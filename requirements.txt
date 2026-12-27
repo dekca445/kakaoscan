@@ -1,0 +1,8 @@
+streamlit==1.52.2
+tensorflow==2.20.0; sys_platform != "linux"
+tensorflow-cpu==2.20.0; sys_platform == "linux"
+numpy==2.4.1
+Pillow==12.1.0
+pandas==2.3.3
+altair==6.4.0
+reportlab==5.1.0

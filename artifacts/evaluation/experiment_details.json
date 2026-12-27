@@ -1,0 +1,14 @@
+{
+  "source_cells_zero_based": [102, 107, 110, 112],
+  "methods": {
+    "MobileNetV2 Feature Extraction + SVM": {"scenario": "full_weight_flip", "kernel": "rbf", "C": 3, "gamma": 0.0003, "class_weight": "balanced", "training_samples": 6504, "svm_fit_and_validation_seconds": 18.08},
+    "MobileNetV2 Fine-Tuning + Softmax": {"scenario": "full_weight_flip", "learning_rate": 0.00005, "fine_tune_last_layers": 30, "batch_normalization_trainable": false, "training_samples": 6504, "selected_checkpoint_epoch": 9},
+    "MobileNetV2 Fine-Tuning + SVM": {"scenario": "full_weight_flip", "kernel": "rbf", "C": 3, "gamma": 0.001, "class_weight": "balanced", "training_samples": 6504, "svm_fit_and_validation_seconds": 7.87, "learning_rate": 0.00005}
+  },
+  "cnn_runs": [
+    {"stage": "classification_head", "learning_rate": 0.001, "best_epoch": 4, "total_epochs": 7, "seconds": 14.2},
+    {"stage": "fine_tuning_1e-05", "learning_rate": 0.00001, "best_epoch": 10, "total_epochs": 10, "seconds": 159.6},
+    {"stage": "fine_tuning_5e-05", "learning_rate": 0.00005, "best_epoch": 9, "total_epochs": 10, "seconds": 160.6}
+  ],
+  "timing_scope": "Durasi CNN berasal dari tahap model.fit pada notebook. Durasi SVM mencakup fit dan prediksi validasi untuk kandidat terpilih. Durasi seluruh pipeline termasuk ekstraksi fitur dan pencarian parameter belum tersedia sebagai satu ukuran."
+}

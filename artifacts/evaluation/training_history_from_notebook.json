@@ -1,0 +1,276 @@
+{
+  "source_cell_index_zero_based": 107,
+  "precision": "Rounded values exactly as printed in epoch logs",
+  "epochs": [
+    {
+      "stage": "classification_head",
+      "epoch": 1,
+      "accuracy": 0.7551,
+      "loss": 0.5741,
+      "macro_f1": 0.6916,
+      "val_accuracy": 0.7762,
+      "val_loss": 0.509,
+      "val_macro_f1": 0.7408
+    },
+    {
+      "stage": "classification_head",
+      "epoch": 2,
+      "accuracy": 0.8339,
+      "loss": 0.373,
+      "macro_f1": 0.7975,
+      "val_accuracy": 0.9039,
+      "val_loss": 0.2923,
+      "val_macro_f1": 0.8759
+    },
+    {
+      "stage": "classification_head",
+      "epoch": 3,
+      "accuracy": 0.8576,
+      "loss": 0.3226,
+      "macro_f1": 0.8261,
+      "val_accuracy": 0.9024,
+      "val_loss": 0.3065,
+      "val_macro_f1": 0.8681
+    },
+    {
+      "stage": "classification_head",
+      "epoch": 4,
+      "accuracy": 0.8707,
+      "loss": 0.2936,
+      "macro_f1": 0.8414,
+      "val_accuracy": 0.9053,
+      "val_loss": 0.2918,
+      "val_macro_f1": 0.8872
+    },
+    {
+      "stage": "classification_head",
+      "epoch": 5,
+      "accuracy": 0.8705,
+      "loss": 0.2714,
+      "macro_f1": 0.846,
+      "val_accuracy": 0.8967,
+      "val_loss": 0.2807,
+      "val_macro_f1": 0.878
+    },
+    {
+      "stage": "classification_head",
+      "epoch": 6,
+      "accuracy": 0.8775,
+      "loss": 0.2568,
+      "macro_f1": 0.856,
+      "val_accuracy": 0.8924,
+      "val_loss": 0.3019,
+      "val_macro_f1": 0.8776
+    },
+    {
+      "stage": "classification_head",
+      "epoch": 7,
+      "accuracy": 0.885,
+      "loss": 0.2437,
+      "macro_f1": 0.866,
+      "val_accuracy": 0.9096,
+      "val_loss": 0.2627,
+      "val_macro_f1": 0.8853
+    },
+    {
+      "stage": "fine_tuning_1e-05",
+      "epoch": 1,
+      "accuracy": 0.899,
+      "loss": 0.2304,
+      "macro_f1": 0.8788,
+      "val_accuracy": 0.8895,
+      "val_loss": 0.288,
+      "val_macro_f1": 0.8601
+    },
+    {
+      "stage": "fine_tuning_1e-05",
+      "epoch": 2,
+      "accuracy": 0.913,
+      "loss": 0.1863,
+      "macro_f1": 0.9011,
+      "val_accuracy": 0.9254,
+      "val_loss": 0.2155,
+      "val_macro_f1": 0.9035
+    },
+    {
+      "stage": "fine_tuning_1e-05",
+      "epoch": 3,
+      "accuracy": 0.9308,
+      "loss": 0.146,
+      "macro_f1": 0.9241,
+      "val_accuracy": 0.924,
+      "val_loss": 0.2079,
+      "val_macro_f1": 0.9011
+    },
+    {
+      "stage": "fine_tuning_1e-05",
+      "epoch": 4,
+      "accuracy": 0.945,
+      "loss": 0.1185,
+      "macro_f1": 0.9405,
+      "val_accuracy": 0.9297,
+      "val_loss": 0.2024,
+      "val_macro_f1": 0.9097
+    },
+    {
+      "stage": "fine_tuning_1e-05",
+      "epoch": 5,
+      "accuracy": 0.9466,
+      "loss": 0.1138,
+      "macro_f1": 0.9384,
+      "val_accuracy": 0.9326,
+      "val_loss": 0.1987,
+      "val_macro_f1": 0.9133
+    },
+    {
+      "stage": "fine_tuning_1e-05",
+      "epoch": 6,
+      "accuracy": 0.9614,
+      "loss": 0.0897,
+      "macro_f1": 0.9559,
+      "val_accuracy": 0.934,
+      "val_loss": 0.1962,
+      "val_macro_f1": 0.914
+    },
+    {
+      "stage": "fine_tuning_1e-05",
+      "epoch": 7,
+      "accuracy": 0.9643,
+      "loss": 0.0755,
+      "macro_f1": 0.9601,
+      "val_accuracy": 0.9326,
+      "val_loss": 0.2022,
+      "val_macro_f1": 0.913
+    },
+    {
+      "stage": "fine_tuning_1e-05",
+      "epoch": 8,
+      "accuracy": 0.9749,
+      "loss": 0.0591,
+      "macro_f1": 0.9734,
+      "val_accuracy": 0.934,
+      "val_loss": 0.2035,
+      "val_macro_f1": 0.9149
+    },
+    {
+      "stage": "fine_tuning_1e-05",
+      "epoch": 9,
+      "accuracy": 0.9769,
+      "loss": 0.0519,
+      "macro_f1": 0.9752,
+      "val_accuracy": 0.9369,
+      "val_loss": 0.1873,
+      "val_macro_f1": 0.9139
+    },
+    {
+      "stage": "fine_tuning_1e-05",
+      "epoch": 10,
+      "accuracy": 0.9835,
+      "loss": 0.0417,
+      "macro_f1": 0.9824,
+      "val_accuracy": 0.9412,
+      "val_loss": 0.2056,
+      "val_macro_f1": 0.9216
+    },
+    {
+      "stage": "fine_tuning_5e-05",
+      "epoch": 1,
+      "accuracy": 0.8859,
+      "loss": 0.2559,
+      "macro_f1": 0.8579,
+      "val_accuracy": 0.934,
+      "val_loss": 0.1855,
+      "val_macro_f1": 0.913
+    },
+    {
+      "stage": "fine_tuning_5e-05",
+      "epoch": 2,
+      "accuracy": 0.936,
+      "loss": 0.1306,
+      "macro_f1": 0.9294,
+      "val_accuracy": 0.9254,
+      "val_loss": 0.1797,
+      "val_macro_f1": 0.8985
+    },
+    {
+      "stage": "fine_tuning_5e-05",
+      "epoch": 3,
+      "accuracy": 0.9683,
+      "loss": 0.0703,
+      "macro_f1": 0.9658,
+      "val_accuracy": 0.9297,
+      "val_loss": 0.1942,
+      "val_macro_f1": 0.9208
+    },
+    {
+      "stage": "fine_tuning_5e-05",
+      "epoch": 4,
+      "accuracy": 0.9831,
+      "loss": 0.0422,
+      "macro_f1": 0.9803,
+      "val_accuracy": 0.9225,
+      "val_loss": 0.2203,
+      "val_macro_f1": 0.9102
+    },
+    {
+      "stage": "fine_tuning_5e-05",
+      "epoch": 5,
+      "accuracy": 0.9846,
+      "loss": 0.0326,
+      "macro_f1": 0.982,
+      "val_accuracy": 0.9426,
+      "val_loss": 0.1741,
+      "val_macro_f1": 0.927
+    },
+    {
+      "stage": "fine_tuning_5e-05",
+      "epoch": 6,
+      "accuracy": 0.9943,
+      "loss": 0.0198,
+      "macro_f1": 0.9926,
+      "val_accuracy": 0.9469,
+      "val_loss": 0.1918,
+      "val_macro_f1": 0.9327
+    },
+    {
+      "stage": "fine_tuning_5e-05",
+      "epoch": 7,
+      "accuracy": 0.9965,
+      "loss": 0.0114,
+      "macro_f1": 0.9963,
+      "val_accuracy": 0.9369,
+      "val_loss": 0.234,
+      "val_macro_f1": 0.9139
+    },
+    {
+      "stage": "fine_tuning_5e-05",
+      "epoch": 8,
+      "accuracy": 0.9988,
+      "loss": 0.0049,
+      "macro_f1": 0.9983,
+      "val_accuracy": 0.9297,
+      "val_loss": 0.2725,
+      "val_macro_f1": 0.9157
+    },
+    {
+      "stage": "fine_tuning_5e-05",
+      "epoch": 9,
+      "accuracy": 0.9846,
+      "loss": 0.0309,
+      "macro_f1": 0.9827,
+      "val_accuracy": 0.9541,
+      "val_loss": 0.2255,
+      "val_macro_f1": 0.9371
+    },
+    {
+      "stage": "fine_tuning_5e-05",
+      "epoch": 10,
+      "accuracy": 0.9998,
+      "loss": 0.0025,
+      "macro_f1": 0.9998,
+      "val_accuracy": 0.9455,
+      "val_loss": 0.2298,
+      "val_macro_f1": 0.9264
+    }
+  ]
+}

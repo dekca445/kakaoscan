@@ -1,0 +1,170 @@
+{
+  "sources": [
+    {
+      "path": "Assets/vecteezy_close-up-small-green-cacao-pods-growing-on-the-cocoa-tree-in_9398934.mov",
+      "bytes": 136572753,
+      "sha256": "f16d781bf21c9a9beb657da42b2909e87ec6266b5df17423a00ffd7464e1dfa0"
+    },
+    {
+      "path": "Assets/vecteezy_close-up-of-colorful-cocoa-pods-with-water-droplets-on-tree_77212816.mp4",
+      "bytes": 5393339,
+      "sha256": "0b3bd470a6ffc7dd4758d272c7b99366871ef413b2c71192a1934fdfd39c3841"
+    },
+    {
+      "path": "Assets/vecteezy_close-up-of-ripe-cacao-pod-opened-to-reveal-seeds-covered-in_77212820.mp4",
+      "bytes": 3007023,
+      "sha256": "d2adad47a0066617a952f46cbbcf7afc04c790939ad897bde378a6ee81446f54"
+    }
+  ],
+  "scene_order": [
+    "green_pods",
+    "colorful_pods",
+    "opened_pod",
+    "loop_to_green"
+  ],
+  "crossfade_seconds": 1.0,
+  "target_duration_seconds": 25.625,
+  "target_fps": 24,
+  "audio": false,
+  "encoding": "H.264 / yuv420p / MP4 faststart",
+  "outputs": [
+    {
+      "path": "Assets/videos/kakaoscan-hero-1080p.mp4",
+      "bytes": 6909149,
+      "sha256": "b7d1c744913191130eb78aa293f588fc33ece40d31f0c9b90b154e355f084fbf"
+    },
+    {
+      "path": "Assets/videos/kakaoscan-hero-720p.mp4",
+      "bytes": 3058300,
+      "sha256": "86904d66c148ab8b010f324f66d3190f08afc56f33ba27cffcf2ba263a8a7fa4"
+    },
+    {
+      "path": "Assets/videos/kakaoscan-hero-poster.jpg",
+      "bytes": 160186,
+      "sha256": "11f755b46c50c2672b23f762b00d5cd4e3b838a777f9888dcebc0bdb9ded4cb7"
+    }
+  ],
+  "ffmpeg_version": "ffmpeg version 9.0.2-essentials_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "command": [
+    "D:\\Semester 7\\Deeplearning\\UAS_Kakao\\Web\\.tools\\video\\imageio_ffmpeg\\binaries\\ffmpeg-win-x86_64-v9.0.2.exe",
+    "-hide_banner",
+    "-loglevel",
+    "warning",
+    "-y",
+    "-i",
+    "D:\\Semester 7\\Deeplearning\\UAS_Kakao\\Web\\Assets\\vecteezy_close-up-small-green-cacao-pods-growing-on-the-cocoa-tree-in_9398934.mov",
+    "-i",
+    "D:\\Semester 7\\Deeplearning\\UAS_Kakao\\Web\\Assets\\vecteezy_close-up-of-colorful-cocoa-pods-with-water-droplets-on-tree_77212816.mp4",
+    "-i",
+    "D:\\Semester 7\\Deeplearning\\UAS_Kakao\\Web\\Assets\\vecteezy_close-up-of-ripe-cacao-pod-opened-to-reveal-seeds-covered-in_77212820.mp4",
+    "-filter_complex_threads",
+    "1",
+    "-filter_complex",
+    "[0:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,fps=24,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=0.1,trim=duration=12.625,split=2[green][loopraw];[loopraw]trim=duration=1.125,setpts=PTS-STARTPTS[loop];[1:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,fps=24,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[colorful];[2:v]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,setsar=1,fps=24,format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[opened];[green][colorful]xfade=transition=fade:duration=1:offset=11.625[gc];[gc][opened]xfade=transition=fade:duration=1:offset=18.625[gco];[gco][loop]xfade=transition=fade:duration=1:offset=25.625,trim=start=1.125:end=26.75,setpts=PTS-STARTPTS,format=yuv420p,split=2[hd][sdpre];[sdpre]scale=1280:720[sd]",
+    "-map",
+    "[hd]",
+    "-an",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "medium",
+    "-crf",
+    "27",
+    "-maxrate",
+    "4500k",
+    "-bufsize",
+    "9000k",
+    "-threads",
+    "4",
+    "-pix_fmt",
+    "yuv420p",
+    "-profile:v",
+    "high",
+    "-movflags",
+    "+faststart",
+    "-g",
+    "48",
+    "-t",
+    "25.625",
+    "-color_primaries",
+    "bt709",
+    "-color_trc",
+    "bt709",
+    "-colorspace",
+    "bt709",
+    "D:\\Semester 7\\Deeplearning\\UAS_Kakao\\Web\\Assets\\videos\\kakaoscan-hero-1080p.mp4",
+    "-map",
+    "[sd]",
+    "-an",
+    "-c:v",
+    "libx264",
+    "-preset",
+    "medium",
+    "-crf",
+    "28",
+    "-maxrate",
+    "2000k",
+    "-bufsize",
+    "4000k",
+    "-threads",
+    "4",
+    "-pix_fmt",
+    "yuv420p",
+    "-profile:v",
+    "high",
+    "-movflags",
+    "+faststart",
+    "-g",
+    "48",
+    "-t",
+    "25.625",
+    "-color_primaries",
+    "bt709",
+    "-color_trc",
+    "bt709",
+    "-colorspace",
+    "bt709",
+    "D:\\Semester 7\\Deeplearning\\UAS_Kakao\\Web\\Assets\\videos\\kakaoscan-hero-720p.mp4"
+  ],
+  "source_hashes_unchanged": true,
+  "verification": [
+    {
+      "path": "Assets/videos/kakaoscan-hero-1080p.mp4",
+      "bytes": 6909149,
+      "width": 1920,
+      "height": 1080,
+      "fps": 24.0,
+      "frames": 615,
+      "duration_seconds": 25.625,
+      "codec": "h264",
+      "full_decode_passed": true,
+      "faststart": true,
+      "mp4_atoms": [
+        "ftyp",
+        "moov",
+        "free",
+        "mdat"
+      ],
+      "loop_first_last_mean_absolute_pixel_difference": 3.123238007973251
+    },
+    {
+      "path": "Assets/videos/kakaoscan-hero-720p.mp4",
+      "bytes": 3058300,
+      "width": 1280,
+      "height": 720,
+      "fps": 24.0,
+      "frames": 615,
+      "duration_seconds": 25.625,
+      "codec": "h264",
+      "full_decode_passed": true,
+      "faststart": true,
+      "mp4_atoms": [
+        "ftyp",
+        "moov",
+        "free",
+        "mdat"
+      ],
+      "loop_first_last_mean_absolute_pixel_difference": 3.1679466869212964
+    }
+  ]
+}

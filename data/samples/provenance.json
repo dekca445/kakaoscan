@@ -1,0 +1,29 @@
+[
+  {
+    "label": "black_pod_rot",
+    "file": "data/samples/black_pod_rot.jpg",
+    "source_archive": "cacao_diseases.zip",
+    "source_member": "cacao_photos/black_pod_rot/black_pod_rot_1.jpg",
+    "sha256": "bf7a55bee3ed740758af33fd54c36dbc5b4ace28e746334ccf76a4b590b3d184",
+    "purpose": "Demonstrasi dari dataset; bukan data uji independen",
+    "license": "Belum diverifikasi; penggunaan lokal akademis dari berkas pengguna"
+  },
+  {
+    "label": "healthy",
+    "file": "data/samples/healthy.jpg",
+    "source_archive": "cacao_diseases.zip",
+    "source_member": "cacao_photos/healthy/healthy_1.jpg",
+    "sha256": "804084924633fd1ad929303ba31705f586051633c1203025b9b1466270eb3898",
+    "purpose": "Demonstrasi dari dataset; bukan data uji independen",
+    "license": "Belum diverifikasi; penggunaan lokal akademis dari berkas pengguna"
+  },
+  {
+    "label": "pod_borer",
+    "file": "data/samples/pod_borer.jpg",
+    "source_archive": "cacao_diseases.zip",
+    "source_member": "cacao_photos/pod_borer/pod_borer_1.jpg",
+    "sha256": "c2bf913516c28a9349c5fd001711ad111b9d89797ed3310237d0e85132b29bb4",
+    "purpose": "Demonstrasi dari dataset; bukan data uji independen",
+    "license": "Belum diverifikasi; penggunaan lokal akademis dari berkas pengguna"
+  }
+]

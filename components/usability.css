@@ -1,0 +1,45 @@
+/* Revision 03: fewer controls, direct choices, and contextual copy. */
+.st-key-mobile_menu_items { min-width: 240px; max-width: calc(100vw - 48px); gap: 6px !important; flex-direction: column !important; }
+.st-key-mobile_menu_items button { justify-content: flex-start; min-height: 46px !important; width: 100%; }
+.st-key-mobile_menu_items button p { font-size: 14px !important; text-align: left; }
+.st-key-mobile_menu_items button[aria-current='page'] { box-shadow: inset 3px 0 #c69c55 !important; }
+.st-key-education_picker { margin: 0 0 4px; }
+.st-key-education_picker button { min-height: 52px !important; }
+.st-key-education_picker button[aria-pressed='true'] { box-shadow: inset 0 -3px #c69c55; }
+.guide-summary { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 38px; align-items: center; border-bottom: 1px solid #daddd1; padding: 14px 0 26px; margin: 0; }
+.guide-summary img { width: 100%; height: 280px; object-fit: cover; border-radius: 3px; }
+.guide-summary h2 { font-size: 40px !important; margin: 0 0 18px !important; padding: 0 !important; }
+.guide-summary p { color: #53604d; font-size: 15px; margin: 0; max-width: 620px; }
+h3.guide-heading { font-family: Inter, sans-serif !important; font-size: 16px !important; font-weight: 600 !important; line-height: 1.5 !important; letter-spacing: 0; color: #315c3b; margin: 16px 0 12px !important; padding: 0 !important; }
+.guide-note { font-size: 14px !important; color: #53604d; border-left: 2px solid #a8b89b; padding: 12px 18px; margin: 8px 0 0; background: #edf0e5; }
+.history-compact { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; border-bottom: 1px solid #daddd1; padding: 4px 0 20px; }
+.history-compact strong { font-size: 20px; font-weight: 500; color: #315c3b; }
+.history-compact span { font-size: 14px; color: #53604d; }
+.search-help { font-size: 12px !important; color: #596650; margin: -7px 0 0; }
+.st-key-history_search [data-testid='InputInstructions'] { display: none; }
+.st-key-history_detail [data-testid='stImage'] img { max-height: 330px; }
+.st-key-history_actions { max-width: 600px; }
+.st-key-history_filter [data-baseweb='radio'] { margin-right: 14px; }
+.st-key-evaluation_model [data-baseweb='radio'], .st-key-training_stage [data-baseweb='radio'] { padding: 10px 14px; border-radius: 3px; background: #f1f2e9; margin: 0 0 8px; width: fit-content; max-width: 100%; }
+.st-key-evaluation_model [data-baseweb='radio']:has(input:checked), .st-key-training_stage [data-baseweb='radio']:has(input:checked) { background: #e1e9d8; box-shadow: inset 3px 0 #315c3b; }
+.st-key-evaluation_model p, .st-key-training_stage p { font-size: 14px; }
+@media (max-width: 1100px) {
+  .st-key-mobile_brand button > div { justify-content: flex-start !important; }
+  .st-key-mobile_navigation > div:has(> [class*='st-key-mobile_menu_']) { flex: 0 0 105px !important; width: 105px !important; min-width: 105px !important; max-width: 105px !important; }
+  .st-key-mobile_navigation [class*='st-key-mobile_menu_'] { flex-direction: column !important; align-items: stretch !important; gap: 0 !important; }
+  .st-key-mobile_navigation [class*='st-key-mobile_menu_'] button { min-height: 44px !important; }
+}
+@media (max-width: 760px) {
+  .st-key-education_picker [data-testid='stHorizontalBlock'] { flex-wrap: nowrap; gap: 8px; }
+  .st-key-education_picker [data-testid='stColumn'] { min-width: 0 !important; flex: 1 1 0% !important; }
+  .st-key-education_picker button { padding: 7px !important; min-height: 54px !important; }
+  .st-key-education_picker button p { font-size: 13px !important; white-space: normal; }
+  .guide-summary { grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: start; padding: 12px 0 22px; }
+  .guide-summary img { height: 136px; }
+  .guide-summary h2 { font-size: 28px !important; margin-bottom: 12px !important; }
+  .guide-summary p { font-size: 14px; line-height: 1.8; }
+  .history-compact { gap: 8px; padding-bottom: 16px; }
+  .history-compact strong { font-size: 19px; }
+  .history-compact span { font-size: 13px; }
+  .st-key-evaluation_model [data-baseweb='radio'], .st-key-training_stage [data-baseweb='radio'] { width: 100%; }
+}

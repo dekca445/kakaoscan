@@ -1,0 +1,28 @@
+{
+  "model": "MobileNetV2 Fine-Tuning + SVM",
+  "kelas": [
+    "black_pod_rot",
+    "healthy",
+    "pod_borer"
+  ],
+  "ukuran": [
+    224,
+    224
+  ],
+  "klasifikasi": "SVM",
+  "jenis_skor": "keputusan SVM",
+  "preprocessing": "EXIF, RGB, bilinear 224, MobileNetV2 [-1,1]",
+  "evaluasi": {
+    "val_macro_f1": 0.9379725481237245,
+    "test_accuracy": 0.9568965517241379,
+    "test_precision_macro": 0.9565999914387326,
+    "test_recall_macro": 0.938904109589041,
+    "test_macro_f1": 0.9474546974512078,
+    "test_auc_macro": 0.9801916996332517
+  },
+  "jumlah_uji": 696,
+  "sha256": {
+    "mobilenetv2.tflite": "4454559f07fbb3ef23877e3dfb42796dcf13faad1357a986d5342812e630d96f",
+    "svm.npz": "000326fc246dcc63132a1ac803e191a61cf38c8487c1f23b7ee104c2ad921dff"
+  }
+}

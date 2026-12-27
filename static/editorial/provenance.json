@@ -1,0 +1,23 @@
+[
+  {
+    "file": "static/editorial/cacao-open.jpg",
+    "source": "Assets/vecteezy_close-up-of-ripe-cacao-pod-opened-to-reveal-seeds-covered-in_77212820.mp4",
+    "timestamp_seconds": 3,
+    "bytes": 84491,
+    "sha256": "0c188b6c85d802e656ee44dffc910144132f32193031e09f085850b1ac3be6c6"
+  },
+  {
+    "file": "static/editorial/cacao-tree.jpg",
+    "source": "Assets/vecteezy_close-up-small-green-cacao-pods-growing-on-the-cocoa-tree-in_9398934.mov",
+    "timestamp_seconds": 8.5,
+    "bytes": 139026,
+    "sha256": "e31dc7854515bd98171fc324645b6f1f3ff5bbb834fac5a612e080f49429f3f6"
+  },
+  {
+    "file": "static/editorial/cacao-color.jpg",
+    "source": "Assets/vecteezy_close-up-of-colorful-cocoa-pods-with-water-droplets-on-tree_77212816.mp4",
+    "timestamp_seconds": 4,
+    "bytes": 115204,
+    "sha256": "69bd15e1ff24b3eaef5888ed8e9a864c75b2bf0edc2c1053d7e3399fa7179b9f"
+  }
+]

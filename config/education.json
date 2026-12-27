@@ -1,0 +1,32 @@
+{
+  "healthy": {
+    "name": "Buah Sehat", "eyebrow": "HEALTHY", "status": "Tampak sehat secara visual",
+    "description": "Model mengenali tampilan yang menyerupai kelas buah sehat pada dataset. Kondisi bagian dalam buah tetap memerlukan pemeriksaan langsung.",
+    "signs": ["Tidak tampak bercak busuk meluas pada permukaan yang terlihat.", "Tidak tampak lubang atau kerusakan yang jelas pada foto."],
+    "cause": "Kelas sehat adalah kategori visual dataset, bukan bukti bahwa buah bebas seluruh hama atau patogen.",
+    "impact": "Pemantauan berkala membantu mengenali perubahan kondisi buah lebih awal.",
+    "actions": ["Periksa sisi buah yang belum terlihat dalam foto.", "Lanjutkan sanitasi kebun, pemangkasan, dan panen teratur."],
+    "prevention": ["Rawat drainase dan kesehatan tanah.", "Pantau gejala baru bersama penyuluh pertanian."],
+    "references": [{"title": "ICCO — A Global Review of Cocoa Farming Systems, bagian 6–7", "url": "https://www.icco.org/wp-content/uploads/Global-Review-of-Cocoa-Farming-Systems_Final.pdf"}]
+  },
+  "black_pod_rot": {
+    "name": "Busuk Buah", "eyebrow": "BLACK POD ROT", "status": "Terindikasi busuk buah secara visual",
+    "description": "Busuk buah kakao berkaitan dengan patogen Phytophthora. Identifikasi spesies patogen tidak dapat ditentukan dari hasil klasifikasi ini.",
+    "signs": ["Bercak cokelat hingga gelap yang meluas pada kulit buah.", "Kerusakan dapat berkembang hingga sebagian besar buah membusuk."],
+    "cause": "Kelembapan, percikan air, dan sirkulasi udara yang buruk dapat mendukung penyebaran penyakit.",
+    "impact": "Infeksi merusak buah dan dapat menjadi sumber penularan di kebun.",
+    "actions": ["Minta penyuluh memeriksa buah dan tanaman di sekitarnya.", "Lakukan sanitasi serta pengelolaan buah terinfeksi sesuai panduan setempat."],
+    "prevention": ["Perbaiki drainase dan sirkulasi tajuk.", "Pantau kebun dan singkirkan sumber infeksi secara teratur."],
+    "references": [{"title": "Cocoa Quality — Good Agricultural Practices: Black pod", "url": "https://pm.cocoaquality.eu/good-agricultural-practices-for-cocoa/field-pest-identification-damage-and-ipm/diseases/black-pod"}, {"title": "ICCO — A Global Review of Cocoa Farming Systems", "url": "https://www.icco.org/wp-content/uploads/Global-Review-of-Cocoa-Farming-Systems_Final.pdf"}]
+  },
+  "pod_borer": {
+    "name": "Penggerek Buah", "eyebrow": "POD BORER", "status": "Terindikasi serangan penggerek secara visual",
+    "description": "Penggerek buah kakao, Conopomorpha cramerella, merusak jaringan di dalam buah. Foto permukaan saja dapat melewatkan gejala internal.",
+    "signs": ["Pematangan dini atau warna kulit yang tidak merata.", "Lubang keluar larva; biji dapat melekat dan sulit dipisahkan saat buah dibuka."],
+    "cause": "Larva masuk melalui kulit buah dan memakan jaringan di sekitar biji.",
+    "impact": "Serangan dapat menurunkan ukuran serta mutu biji kakao.",
+    "actions": ["Periksa tanda gerekan bersama penyuluh.", "Lakukan panen lengkap dan teratur serta kelola sisa buah terserang."],
+    "prevention": ["Jaga tajuk agar buah mudah dipantau dan dipanen.", "Koordinasikan sanitasi dan pemantauan dengan kebun sekitar."],
+    "references": [{"title": "Pacific Pests, Pathogens, Weeds & Pesticides — Cocoa pod borer (175)", "url": "https://apps.lucidcentral.org/pppw_v11/text/web_full/entities/cocoa_pod_borer_175.htm"}]
+  }
+}

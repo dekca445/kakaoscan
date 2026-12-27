@@ -1,0 +1,7 @@
+* text=auto eol=lf
+artifacts/models/** -text
+*.zip -text
+*.mp4 -text
+*.jpg -text
+*.png -text
+*.ttf -text

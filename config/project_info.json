@@ -1,0 +1,20 @@
+{
+  "name": "KakaoScan",
+  "title": "Klasifikasi Penyakit Buah Kakao Menggunakan Ekstraksi Fitur MobileNetV2 dan SVM",
+  "university": "Belum diisi",
+  "program": "Belum diisi",
+  "course": "Deep Learning",
+  "lecturer": "Belum diisi",
+  "identity_source": "Catatan proyek UAS_Kakao/keputusan_penelitian.json, 1 Desember 2026. Pembagian tugas dan identitas akademik lengkap perlu dilengkapi.",
+  "members": [
+    {"name": "Ahmad Jul Hadi", "nim": "2301010019", "role": "Belum diisi"},
+    {"name": "Made Arya Sutha Wijaya", "nim": "2301010030", "role": "Belum diisi"},
+    {"name": "Haura Febria Hidayah", "nim": "2301010036", "role": "Belum diisi"},
+    {"name": "Wirahadi Saputra", "nim": "2301010029", "role": "Belum diisi"}
+  ],
+  "github": null,
+  "dataset_sources": [
+    {"name": "Dataset 1 — cacao_diseases.zip", "description": "Arsip lokal dengan tiga kelas; identitas sumber dan lisensi daring belum diverifikasi."},
+    {"name": "Dataset 2 — pod_borer.zip", "description": "Sumber tambahan kelas penggerek pada notebook; URL dan lisensi belum diverifikasi."}
+  ]
+}

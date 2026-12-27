@@ -1,0 +1,14 @@
+{
+  "source_notebook": "Cocoa_MobileNetV2_SVM.ipynb",
+  "source_cell_index_zero_based": 146,
+  "source_image": "notebook_evidence/confusion_matrices.png",
+  "extraction_method": "Exact integer counts transcribed from the saved notebook figure and checked against classification reports and the selected-model error table.",
+  "rows": "actual",
+  "columns": "predicted",
+  "class_order": ["black_pod_rot", "healthy", "pod_borer"],
+  "matrices": {
+    "MobileNetV2 Feature Extraction + SVM": [[118, 28, 0], [26, 474, 0], [1, 1, 48]],
+    "MobileNetV2 Fine-Tuning + Softmax": [[129, 17, 0], [11, 488, 1], [1, 1, 48]],
+    "MobileNetV2 Fine-Tuning + SVM": [[128, 18, 0], [9, 490, 1], [1, 1, 48]]
+  }
+}

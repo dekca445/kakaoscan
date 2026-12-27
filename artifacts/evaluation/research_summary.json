@@ -1,0 +1,341 @@
+{
+  "notebook": {
+    "path": "Cocoa_MobileNetV2_SVM.ipynb",
+    "sha256": "fcb26d0880db905b8ed1a90a6d0dc9de219780a90432c29f7f1f9b11d5159faa",
+    "cells": 186
+  },
+  "selected_package": {
+    "path": "KakaoScan_Streamlit_20261223_015147_898698.zip",
+    "sha256": "a82b64f76c0e6735dd76c47dfb4b828b7dbbccb6b9d56b6f3568b31686671e2f",
+    "selected_by_user": true,
+    "metadata": {
+      "model": "MobileNetV2 Fine-Tuning + SVM",
+      "kelas": [
+        "black_pod_rot",
+        "healthy",
+        "pod_borer"
+      ],
+      "ukuran": [
+        224,
+        224
+      ],
+      "klasifikasi": "SVM",
+      "jenis_skor": "keputusan SVM",
+      "preprocessing": "EXIF, RGB, bilinear 224, MobileNetV2 [-1,1]",
+      "evaluasi": {
+        "val_macro_f1": 0.9379725481237245,
+        "test_accuracy": 0.9568965517241379,
+        "test_precision_macro": 0.9565999914387326,
+        "test_recall_macro": 0.938904109589041,
+        "test_macro_f1": 0.9474546974512078,
+        "test_auc_macro": 0.9801916996332517
+      },
+      "jumlah_uji": 696,
+      "sha256": {
+        "mobilenetv2.tflite": "4454559f07fbb3ef23877e3dfb42796dcf13faad1357a986d5342812e630d96f",
+        "svm.npz": "000326fc246dcc63132a1ac803e191a61cf38c8487c1f23b7ee104c2ad921dff"
+      }
+    },
+    "inference_code_matches_notebook_cell_160": true
+  },
+  "verification_scope": "Saved notebook outputs compared with package metadata and counts. Original dataset and Keras/joblib files not available for rerun or binary model lineage proof.",
+  "class_order": [
+    "black_pod_rot",
+    "healthy",
+    "pod_borer"
+  ],
+  "dataset": {
+    "raw_total": 4748,
+    "raw_by_class": {
+      "black_pod_rot": 943,
+      "healthy": 3344,
+      "pod_borer": 461
+    },
+    "unreadable": 0,
+    "exact_duplicates_removed": 103,
+    "clean_total": 4645,
+    "clean_by_class": {
+      "black_pod_rot": 943,
+      "healthy": 3344,
+      "pod_borer": 358
+    },
+    "split": {
+      "train": 3252,
+      "validation": 697,
+      "test": 696
+    },
+    "per_class_split": {
+      "black_pod_rot": [
+        654,
+        143,
+        146
+      ],
+      "healthy": [
+        2344,
+        500,
+        500
+      ],
+      "pod_borer": [
+        254,
+        54,
+        50
+      ]
+    },
+    "split_order": [
+      "train",
+      "validation",
+      "test"
+    ],
+    "selected_scenario": "full_weight_flip",
+    "training_samples_after_flip": 6504,
+    "leakage_checks_reported": {
+      "berkas": 0,
+      "digest": 0,
+      "grup": 0,
+      "asal": 0
+    },
+    "source_cells_zero_based": [
+      18,
+      20,
+      23,
+      29,
+      44,
+      46,
+      48,
+      78
+    ],
+    "dataset_urls_or_licenses_verified": false
+  },
+  "pipeline": {
+    "image_size": [
+      224,
+      224
+    ],
+    "color": "RGB",
+    "orientation": "EXIF transpose",
+    "resize": "bilinear",
+    "normalization": "x / 127.5 - 1; once",
+    "imagenet_pretrained": true,
+    "features": 1280,
+    "standard_scaler": true,
+    "class_weight": "balanced",
+    "kernel": "rbf",
+    "C": 3,
+    "gamma": 0.001,
+    "decision_function": "ovr",
+    "selected_learning_rate": 5e-05,
+    "fine_tune_last_layers": 30,
+    "batch_normalization_trainable": false,
+    "seed": 42,
+    "batch_size": 32,
+    "source_cells_zero_based": [
+      23,
+      59,
+      83,
+      85,
+      89,
+      101,
+      105,
+      112,
+      127,
+      160
+    ]
+  },
+  "selection": {
+    "method": "MobileNetV2 Fine-Tuning + SVM",
+    "criterion": "Validation macro F1, then validation accuracy",
+    "source_cells_zero_based": [
+      121,
+      123
+    ]
+  },
+  "methods": {
+    "MobileNetV2 Feature Extraction + SVM": {
+      "confusion_matrix": [
+        [
+          118,
+          28,
+          0
+        ],
+        [
+          26,
+          474,
+          0
+        ],
+        [
+          1,
+          1,
+          48
+        ]
+      ],
+      "metrics": {
+        "accuracy": 0.9195402298850575,
+        "precision_macro": 0.9187130093005188,
+        "recall_macro": 0.905406392694064,
+        "f1_macro": 0.9119176355963784,
+        "correct": 640,
+        "total": 696,
+        "classification_report": {
+          "black_pod_rot": {
+            "precision": 0.8137931034482758,
+            "recall": 0.8082191780821918,
+            "f1_score": 0.8109965635738832,
+            "support": 146
+          },
+          "healthy": {
+            "precision": 0.9423459244532804,
+            "recall": 0.948,
+            "f1_score": 0.9451645064805583,
+            "support": 500
+          },
+          "pod_borer": {
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1_score": 0.9795918367346939,
+            "support": 50
+          },
+          "macro_avg": {
+            "precision": 0.9187130093005188,
+            "recall": 0.905406392694064,
+            "f1_score": 0.9119176355963784,
+            "support": 696
+          },
+          "weighted_avg": {
+            "precision": 0.9195212001869086,
+            "recall": 0.9195402298850575,
+            "f1_score": 0.9194933094235643,
+            "support": 696
+          }
+        }
+      },
+      "metric_origin": "Calculated from exact saved confusion-matrix counts; no dataset inference rerun."
+    },
+    "MobileNetV2 Fine-Tuning + Softmax": {
+      "confusion_matrix": [
+        [
+          129,
+          17,
+          0
+        ],
+        [
+          11,
+          488,
+          1
+        ],
+        [
+          1,
+          1,
+          48
+        ]
+      ],
+      "metrics": {
+        "accuracy": 0.9554597701149425,
+        "precision_macro": 0.952970777075442,
+        "recall_macro": 0.9398538812785387,
+        "f1_macro": 0.9462768666570248,
+        "correct": 665,
+        "total": 696,
+        "classification_report": {
+          "black_pod_rot": {
+            "precision": 0.9148936170212766,
+            "recall": 0.8835616438356164,
+            "f1_score": 0.8989547038327526,
+            "support": 146
+          },
+          "healthy": {
+            "precision": 0.9644268774703557,
+            "recall": 0.976,
+            "f1_score": 0.970178926441352,
+            "support": 500
+          },
+          "pod_borer": {
+            "precision": 0.9795918367346939,
+            "recall": 0.96,
+            "f1_score": 0.9696969696969697,
+            "support": 50
+          },
+          "macro_avg": {
+            "precision": 0.952970777075442,
+            "recall": 0.9398538812785387,
+            "f1_score": 0.9462768666570248,
+            "support": 696
+          },
+          "weighted_avg": {
+            "precision": 0.955125716461234,
+            "recall": 0.9554597701149425,
+            "f1_score": 0.955203589748716,
+            "support": 696
+          }
+        }
+      },
+      "metric_origin": "Calculated from exact saved confusion-matrix counts; no dataset inference rerun."
+    },
+    "MobileNetV2 Fine-Tuning + SVM": {
+      "confusion_matrix": [
+        [
+          128,
+          18,
+          0
+        ],
+        [
+          9,
+          490,
+          1
+        ],
+        [
+          1,
+          1,
+          48
+        ]
+      ],
+      "metrics": {
+        "accuracy": 0.9568965517241379,
+        "precision_macro": 0.9565999914387326,
+        "recall_macro": 0.938904109589041,
+        "f1_macro": 0.9474546974512078,
+        "correct": 666,
+        "total": 696,
+        "classification_report": {
+          "black_pod_rot": {
+            "precision": 0.927536231884058,
+            "recall": 0.8767123287671232,
+            "f1_score": 0.9014084507042253,
+            "support": 146
+          },
+          "healthy": {
+            "precision": 0.962671905697446,
+            "recall": 0.98,
+            "f1_score": 0.9712586719524281,
+            "support": 500
+          },
+          "pod_borer": {
+            "precision": 0.9795918367346939,
+            "recall": 0.96,
+            "f1_score": 0.9696969696969697,
+            "support": 50
+          },
+          "macro_avg": {
+            "precision": 0.9565999914387326,
+            "recall": 0.938904109589041,
+            "f1_score": 0.9474546974512078,
+            "support": 696
+          },
+          "weighted_avg": {
+            "precision": 0.956517003650187,
+            "recall": 0.9568965517241379,
+            "f1_score": 0.9564939917584475,
+            "support": 696
+          }
+        }
+      },
+      "metric_origin": "Calculated from exact saved confusion-matrix counts; no dataset inference rerun."
+    }
+  },
+  "graph_evidence": "notebook_evidence/",
+  "limitations": [
+    "Original full-resolution dataset samples are still absent; embedded notebook galleries are retained as figures only.",
+    "No exported calibrated classifier exists in the ZIP. Notebook cell 179 calibrates separately; web must keep SVM decision scores as scores.",
+    "Exact source .keras/.joblib and per-image test CSVs remain unavailable locally; no full testing rerun was performed.",
+    "Notebook cell execution_count values are null although saved outputs exist; evidence is read from those outputs, not a newly executed run."
+  ]
+}

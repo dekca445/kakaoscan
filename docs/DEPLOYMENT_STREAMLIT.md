@@ -1,0 +1,120 @@
+# Dokumentasi deployment KakaoScan
+
+Dokumen ini mencatat persiapan dan pelaksanaan deployment dari folder `D:\Semester 7\Deeplearning\UAS_Kakao\Web`. Status diperbarui sesuai hasil nyata; langkah yang belum dijalankan tidak dianggap selesai.
+
+## 1. Target dan status
+
+Target: **Streamlit Community Cloud**, aplikasi untuk diakses publik, sumber disimpan pada repositori privat [dekca445/kakaoscan](https://github.com/dekca445/kakaoscan). Entry point: **app.py**. Branch: **main**. Python yang dipilih saat membuat aplikasi: **3.11**.
+
+Status sesi deployment: **repositori GitHub privat sudah dibuat; aplikasi belum online**. URL publik, commit sumber, hasil build, dan pemeriksaan cloud dicatat setelah tersedia.
+
+## 2. Memeriksa versi aplikasi
+
+1. Gunakan folder aplikasi aktif yang telah melalui revisi UI/UX 03.
+2. Baca `docs/RETEST_UI_UX_LANJUTAN.md` dan review independen `docs/QA_REVIEW_UPDATE_2026-12-27.md`.
+3. Pertahankan model ZIP pilihan pengguna di `artifacts/models/kakaoscan_zip/`. Model dari repositori teman tidak digunakan.
+4. Pastikan video gabungan 720p/1080p, poster, font, foto editorial, contoh gambar, dan bukti evaluasi tersedia di path yang dibaca aplikasi.
+5. Hasil pengujian sebelum deployment: **16 passed, 3 warnings**; tiga peringatan merupakan deprecation TensorFlow Lite. Kecocokan tiga foto contoh tidak dipakai sebagai estimasi akurasi baru.
+
+Perintah pengujian ulang dari folder `Web`:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests -q
+node tools/verify_motion.cjs
+```
+
+## 3. Menyiapkan dependency untuk cloud
+
+Community Cloud menjalankan aplikasi pada Linux. Dependency utama dikunci di `requirements.txt` agar sesuai versi aplikasi yang diuji. TensorFlow **2.20.0** dipakai pada kedua platform:
+
+```text
+tensorflow==2.20.0; sys_platform != "linux"
+tensorflow-cpu==2.20.0; sys_platform == "linux"
+```
+
+Paket CPU di Linux menyediakan modul TensorFlow yang sama untuk interpreter TFLite tanpa paket GPU yang tidak dibutuhkan aplikasi. Bobot, preprocessing, perhitungan SVM, urutan kelas, dan skor tidak diubah. Hasil klasifikasi tetap harus diuji lagi pada cloud setelah build.
+
+Versi tujuh dependency awal dan paket `tensorflow-cpu==2.20.0` telah diperiksa pada PyPI: tersedia wheel untuk Python 3.11/Linux. Bukti pemeriksaan lokal: `artifacts/deployment/dependency_preflight.json`. Ini belum membuktikan build atau inferensi Linux berhasil.
+
+Tidak memerlukan `packages.txt` untuk alur runtime saat ini: video sudah berupa MP4 siap tayang, sehingga FFmpeg tidak dijalankan oleh aplikasi. Tidak memerlukan API key atau `secrets.toml` untuk klasifikasi model lokal.
+
+## 4. Menyiapkan GitHub
+
+Folder `Web` pada awal sesi belum menjadi repositori Git. Akses GitHub melalui kredensial Git yang sudah tersimpan telah diverifikasi untuk akun `dekca445`. Token/password tidak disalin ke dokumentasi atau kode.
+
+Repositori lokal diinisialisasi dengan `git init -b main`. Berkas ditambahkan ke staging menggunakan daftar path yang dipilih, bukan `git add .`. `.gitignore` mengecualikan secrets, environment, footage mentah, dan arsip QA. `.gitattributes` menetapkan LF untuk sumber teks serta mempertahankan byte artefak model dan media.
+
+Pemeriksaan staging memastikan tiga berkas model identik dengan isi ZIP asli dan setiap file berada di bawah 100 MiB. Payload sumber/aset awal sekitar 43 MiB sebelum kompresi Git. Berkas paling besar adalah ZIP model asli, sekitar 14 MiB; Git LFS tidak diperlukan untuk ukuran berkas pada versi ini.
+
+Repositori privat dibuat melalui GitHub REST API (`POST /user/repos`, nama `kakaoscan`, `private: true`) menggunakan autentikasi Git yang sudah tersimpan. Alamat remote tidak memuat token:
+
+```powershell
+git remote add origin https://github.com/dekca445/kakaoscan.git
+git commit -m "Prepare KakaoScan for Streamlit Community Cloud"
+git push -u origin main
+```
+
+Perintah commit/push di atas dicatat sebagai urutan pelaksanaan; lihat tabel status untuk hasil aktualnya. Setelah push, gunakan `git rev-parse HEAD` dan `git ls-remote origin refs/heads/main` untuk mencocokkan commit lokal dengan remote.
+
+Berkas yang dikirim: entry point, dependency/config, komponen/halaman, core/layanan, model aktif, bukti evaluasi yang dipakai halaman, media siap tayang, foto contoh, pengujian, ZIP model asli untuk uji kesetaraan, README, dan dokumentasi deployment ini.
+
+Environment lokal, cache, secrets, footage mentah, notebook penelitian, ZIP handoff, screenshot/log QA, dan repositori lama tidak diperlukan untuk menjalankan aplikasi di cloud. Berkas lokal tersebut tetap disimpan pada komputer pengguna.
+
+## 5. Membuat aplikasi di Streamlit
+
+Langkah berikut merupakan panduan untuk dijalankan; hasil aktual ditambahkan pada catatan pelaksanaan:
+
+1. Buka [Streamlit Community Cloud](https://share.streamlit.io/) dan masuk menggunakan akun pemilik deployment.
+2. Tinjau persetujuan layanan yang ditampilkan. Bila GitHub belum terhubung, tinjau izin akses yang diminta sebelum memberikan akses ke repositori privat.
+3. Pilih **Create app**, lalu pilihan untuk aplikasi yang sudah tersedia.
+4. Pilih repositori KakaoScan dan branch **main**.
+5. Isi **Main file path** dengan `app.py`.
+6. Buka **Advanced settings** dan pilih **Python 3.11**. Tidak perlu memasukkan secrets untuk versi ini.
+7. Pilih subdomain yang masih tersedia, kemudian jalankan deployment.
+8. Tunggu instalasi dependency dan startup. Baca build/runtime log jika gagal; jangan menganggap selesai hanya karena tombol Deploy sudah ditekan.
+
+Pemilihan Python dilakukan pada Advanced settings; `runtime.txt` tidak dipakai untuk mengatur versi Python Community Cloud.
+
+## 6. Memeriksa aplikasi publik
+
+Setelah URL tersedia:
+
+1. Buka URL melalui HTTPS dan periksa enam halaman.
+2. Pastikan Beranda menampilkan poster lalu video setelah siap; sumber media berhasil dimuat.
+3. Pada Deteksi Buah, jalankan ketiga foto contoh. Catat label/ID hasil dan bandingkan dengan fungsi lokal/ekspor ZIP bila terjadi perbedaan.
+4. Unduh PDF dan CSV; pastikan nama foto, ID hasil, label, dan skor sesuai.
+5. Buka riwayat dan pastikan hasil tersedia pada sesi yang sama.
+6. Periksa setidaknya desktop dan viewport ponsel. Kamera fisik memerlukan izin browser dan pemeriksaan pada perangkat pengguna.
+7. Catat commit, URL, konfigurasi Python, hasil pemeriksaan, serta batas yang belum diverifikasi.
+
+## 7. Memperbarui aplikasi setelah deployment
+
+Perubahan pada branch deployment yang didorong ke GitHub akan dibaca Community Cloud. Uji perubahan secara lokal terlebih dahulu, commit, lalu push. Perubahan dependency dapat memicu instalasi ulang. Catat commit terakhir yang berhasil agar dapat dijadikan acuan pemulihan jika versi berikutnya gagal.
+
+Riwayat pemeriksaan bersifat sementara per sesi. Jangan mengandalkan riwayat browser sebagai arsip permanen; unduh PDF/CSV.
+
+## 8. Catatan pelaksanaan
+
+| Langkah | Hasil aktual |
+|---|---|
+| Memeriksa sumber aplikasi | Folder aktif ditemukan; sebelumnya belum memiliki `.git` |
+| Memeriksa GitHub | Kredensial Git tersimpan valid untuk `dekca445` |
+| Memeriksa PyPI | Dependency yang dipin tersedia untuk Python 3.11/Linux |
+| Menyiapkan requirements | TensorFlow CPU 2.20.0 dipilih khusus Linux melalui environment marker |
+| Pengujian ulang lokal | 16 passed, 3 warnings dalam 47,90 detik; log lokal `artifacts/deployment/pytest.log` |
+| Pemeriksaan source/model | Sepuluh checksum inti tetap cocok; tiga model staged identik dengan ZIP |
+| Inisialisasi Git | `git init -b main` selesai; daftar berkas deployment telah masuk staging |
+| Memeriksa akun Streamlit | Halaman meminta sign-in; belum ada sesi login pada browser yang digunakan |
+| Membuat repositori | Selesai: `https://github.com/dekca445/kakaoscan`, privat |
+| Push branch main | Disiapkan; hasil dicatat setelah perintah selesai |
+| Build Community Cloud | Belum dijalankan |
+| Uji klasifikasi cloud | Belum dijalankan |
+| URL publik | Belum tersedia |
+
+## Referensi resmi
+
+- [Deployment Community Cloud: repository, entry point, dan Advanced settings](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
+- [Dependency dan environment aplikasi](https://docs.streamlit.io/deploy/concepts/dependencies)
+- [Batas platform dan akses repositori privat](https://docs.streamlit.io/deploy/streamlit-community-cloud/status)
+
+Referensi diperiksa pada sesi persiapan deployment ini. Dokumentasi layanan dapat berubah; cocokkan label tombol dengan halaman yang benar-benar tampil.
