@@ -82,7 +82,7 @@ Langkah berikut merupakan panduan untuk dijalankan; hasil aktual ditambahkan pad
 6. Buka **Advanced settings** dan pilih **Python 3.11**. Tidak perlu memasukkan secrets untuk versi ini.
 7. Pilih subdomain yang masih tersedia, kemudian jalankan deployment.
 8. Tunggu instalasi dependency dan startup. Baca build/runtime log jika gagal; jangan menganggap selesai hanya karena tombol Deploy sudah ditekan.
-9. Karena repositori sumber privat, periksa **App settings → Sharing** setelah build. Untuk membagikan aplikasi secara publik, pilih **This app is public and searchable**, lalu periksa akses tanpa sesi pemilik. Sumber GitHub tetap privat. Pengaturan berbagi aplikasi belum dijalankan pada tahap persiapan ini.
+9. Periksa akses berbagi setelah build, terutama bila memakai sumber privat: **App settings → Sharing** atau panel **Share**. Akses aplikasi dan visibilitas repositori merupakan pengaturan berbeda. Pada deployment ini, **Make this app public** sudah terlihat aktif ketika diperiksa; detail akses anonim dan status sumber terkini ada pada bagian 12 serta tabel pelaksanaan.
 
 Pemilihan Python dilakukan pada Advanced settings; `runtime.txt` tidak dipakai untuk mengatur versi Python Community Cloud.
 
