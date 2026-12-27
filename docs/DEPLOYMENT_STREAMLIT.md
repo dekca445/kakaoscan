@@ -4,9 +4,9 @@ Dokumen ini mencatat persiapan dan pelaksanaan deployment dari folder `D:\Semest
 
 ## 1. Target dan status
 
-Target: **Streamlit Community Cloud**, aplikasi untuk diakses publik, sumber disimpan pada repositori privat [dekca445/kakaoscan](https://github.com/dekca445/kakaoscan). Entry point: **app.py**. Branch: **main**. Python yang dipilih saat membuat aplikasi: **3.11**.
+Target: **Streamlit Community Cloud**, aplikasi untuk diakses publik, dengan sumber [dekca445/kakaoscan](https://github.com/dekca445/kakaoscan). Repositori dibuat privat pada awal sesi; **verifikasi akhir GitHub API menunjukkan visibility public**. Entry point: **app.py**. Branch: **main**. Python yang dipilih saat membuat aplikasi: **3.11**.
 
-Status akhir: **aplikasi online dan dapat diakses publik di https://kakaoscan.streamlit.app/**. Tiga foto contoh berhasil diklasifikasikan melalui UI cloud; PDF/CSV, riwayat, video, dan navigasi telah diperiksa. Sumber GitHub tetap privat. Batas pengujian unggahan dan kamera dijelaskan pada bagian 12.
+Status akhir: **aplikasi online dan dapat diakses publik di https://kakaoscan.streamlit.app/**. Tiga foto contoh berhasil diklasifikasikan melalui UI cloud; PDF/CSV, riwayat, video, dan navigasi telah diperiksa. Repositori sumber juga terverifikasi publik pada akhir sesi. Batas pengujian unggahan dan kamera dijelaskan pada bagian 12.
 
 Build dimulai pada 27 Desember 2026, 08:10:50 UTC. Commit sumber awal: `9d95c6d5e4316ec29880942e7e9329fdb619ee67`; branch berisi `d329f0393bf54f18f83e8e852607f76400a70153` saat build pertama. Perbaikan media: `c03e9c4`; perbaikan toolbar Cloud: `026dd42`. Commit dokumentasi setelahnya tidak mengubah pipeline aplikasi.
 
@@ -64,6 +64,8 @@ git push -u origin main
 
 Perintah commit/push di atas dicatat sebagai urutan pelaksanaan; lihat tabel status untuk hasil aktualnya. Setelah push, gunakan `git rev-parse HEAD` dan `git ls-remote origin refs/heads/main` untuk mencocokkan commit lokal dengan remote.
 
+Pada pemeriksaan akhir, `GET /repos/dekca445/kakaoscan` mengembalikan `private: false` dan `visibility: public`. Catatan pembuatan privat di atas merupakan riwayat awal, bukan status terkini. Agent tidak mengubah visibilitas pada tahap verifikasi akhir; penyebab perubahan visibilitas tidak disimpulkan dari pemeriksaan ini.
+
 Berkas yang dikirim: entry point, dependency/config, komponen/halaman, core/layanan, model aktif, bukti evaluasi yang dipakai halaman, media siap tayang, foto contoh, pengujian, ZIP model asli untuk uji kesetaraan, README, dan dokumentasi deployment ini.
 
 Environment lokal, cache, secrets, footage mentah, notebook penelitian, ZIP handoff, screenshot/log QA, dan repositori lama tidak diperlukan untuk menjalankan aplikasi di cloud. Berkas lokal tersebut tetap disimpan pada komputer pengguna.
@@ -115,6 +117,7 @@ Riwayat pemeriksaan bersifat sementara per sesi. Jangan mengandalkan riwayat bro
 | Inisialisasi Git | `git init -b main` selesai; daftar berkas deployment telah masuk staging |
 | Memeriksa akun Streamlit | Login berhasil; workspace pemilik `dekca445` telah diverifikasi |
 | Membuat repositori | Selesai: `https://github.com/dekca445/kakaoscan`, privat |
+| Visibilitas repositori saat verifikasi akhir | GitHub API: `private: false`, `visibility: public`; berbeda dari status ketika dibuat |
 | Push branch main | Selesai; commit lokal dan remote sama: `9d95c6d5e4316ec29880942e7e9329fdb619ee67` |
 | Resolver wheel Linux | Dry-run selesai tanpa konflik; tidak sama dengan instalasi/eksekusi Linux |
 | GitHub Actions Linux | Run `52050223012` sukses pada commit `a1de36f`: 16 passed, 3 warnings (13,36 detik), pip check dan motion lulus |
@@ -243,4 +246,4 @@ Petunjuk alat bila pemilik ingin mengaktifkan unggahan otomatis di sesi QA berik
 - `anonymous_browser_http_check.json`: akses tanpa sesi pemilik.
 - `media_fix_actions_status.json`, `media_fix_actions_job.log`: hasil Linux terbaru.
 
-Arsip bukti disimpan lokal dan dikecualikan dari Git; sumber aplikasi dan dokumentasi ini dikirim ke repositori privat. Riwayat hasil tetap per sesi, sehingga pengguna perlu mengunduh laporan bila ingin menyimpannya.
+Arsip bukti disimpan lokal dan dikecualikan dari Git; sumber aplikasi dan dokumentasi ini dikirim ke repositori GitHub yang pada verifikasi akhir berstatus publik. Riwayat hasil tetap per sesi, sehingga pengguna perlu mengunduh laporan bila ingin menyimpannya.
