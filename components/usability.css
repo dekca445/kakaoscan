@@ -1,4 +1,6 @@
 /* Revision 03: fewer controls, direct choices, and contextual copy. */
+/* The app has its own navigation; Cloud's floating toolbar must not cover it. */
+header[data-testid='stHeader'] { display: none !important; }
 .st-key-mobile_menu_items { min-width: 240px; max-width: calc(100vw - 48px); gap: 6px !important; flex-direction: column !important; }
 .st-key-mobile_menu_items button { justify-content: flex-start; min-height: 46px !important; width: 100%; }
 .st-key-mobile_menu_items button p { font-size: 14px !important; text-align: left; }
