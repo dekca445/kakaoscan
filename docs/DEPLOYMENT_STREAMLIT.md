@@ -6,7 +6,7 @@ Dokumen ini mencatat persiapan dan pelaksanaan deployment dari folder `D:\Semest
 
 Target: **Streamlit Community Cloud**, aplikasi untuk diakses publik, sumber disimpan pada repositori privat [dekca445/kakaoscan](https://github.com/dekca445/kakaoscan). Entry point: **app.py**. Branch: **main**. Python yang dipilih saat membuat aplikasi: **3.11**.
 
-Status sesi deployment: **sumber telah dikirim ke GitHub; menunggu login Streamlit, aplikasi belum online**. Commit sumber awal: `9d95c6d5e4316ec29880942e7e9329fdb619ee67`. URL publik, hasil build, dan pemeriksaan cloud dicatat setelah tersedia.
+Status sesi deployment: **login Streamlit berhasil; menunggu persetujuan tambahan akses repositori privat di GitHub, aplikasi belum online**. Commit sumber awal: `9d95c6d5e4316ec29880942e7e9329fdb619ee67`. URL publik, hasil build, dan pemeriksaan cloud dicatat setelah tersedia.
 
 ## 2. Memeriksa versi aplikasi
 
@@ -111,11 +111,16 @@ Riwayat pemeriksaan bersifat sementara per sesi. Jangan mengandalkan riwayat bro
 | Pengujian ulang lokal | 16 passed, 3 warnings dalam 47,90 detik; log lokal `artifacts/deployment/pytest.log` |
 | Pemeriksaan source/model | Sepuluh checksum inti tetap cocok; tiga model staged identik dengan ZIP |
 | Inisialisasi Git | `git init -b main` selesai; daftar berkas deployment telah masuk staging |
-| Memeriksa akun Streamlit | Halaman meminta sign-in; belum ada sesi login pada browser yang digunakan |
+| Memeriksa akun Streamlit | Login berhasil; workspace pemilik `dekca445` telah diverifikasi |
 | Membuat repositori | Selesai: `https://github.com/dekca445/kakaoscan`, privat |
 | Push branch main | Selesai; commit lokal dan remote sama: `9d95c6d5e4316ec29880942e7e9329fdb619ee67` |
 | Resolver wheel Linux | Dry-run selesai tanpa konflik; tidak sama dengan instalasi/eksekusi Linux |
 | GitHub Actions Linux | Run `52050223012` sukses pada commit `a1de36f`: 16 passed, 3 warnings (13,36 detik), pip check dan motion lulus |
+| Membuka formulir deployment | Create app → Deploy from repo berhasil dibuka |
+| Mengisi sumber dan URL | `dekca445/kakaoscan`, `main`, `app.py`; nama `kakaoscan` dinyatakan tersedia saat diperiksa, belum direservasi/deploy |
+| Memilih Python | Python 3.11 dipilih dan disimpan; isian perlu diperiksa kembali setelah kembali dari otorisasi |
+| Memeriksa akses privat | Streamlit menyatakan belum memiliki akses ke repositori privat; pesan formulir “This repository does not exist” muncul karena akses tersebut belum tersedia |
+| Membuka permintaan OAuth | Halaman GitHub “Streamlit is requesting additional permissions” terbuka; tombol Authorize streamlit belum ditekan oleh agent |
 | Build Community Cloud | Belum dijalankan |
 | Uji klasifikasi cloud | Belum dijalankan |
 | URL publik | Belum tersedia |
@@ -129,6 +134,19 @@ Riwayat pemeriksaan bersifat sementara per sesi. Jangan mengandalkan riwayat bro
 
 Referensi diperiksa pada sesi persiapan deployment ini. Dokumentasi layanan dapat berubah; cocokkan label tombol dengan halaman yang benar-benar tampil.
 
-## Kelanjutan yang memerlukan pemilik akun
+## 9. Kelanjutan setelah login Streamlit
 
-Browser yang dipakai belum login Streamlit dan menampilkan **Continue to sign-in**, beserta persetujuan Terms of Service dan Privacy Notice. Pemilik akun perlu melakukan login serta meninjau persetujuan layanan/izin GitHub yang muncul. Password, kode verifikasi, dan token tidak perlu dikirim lewat chat. Sesudah login, deployment dilanjutkan dari repositori `dekca445/kakaoscan`, branch `main`, file `app.py`, Python 3.11; build dan klasifikasi cloud tetap harus diperiksa.
+Pada 27 Desember 2026, pemilik akun mengonfirmasi sudah login. Dashboard **dekca445's apps** berhasil dibuka. Langkah berikut telah dijalankan:
+
+1. Pilih **Create app**, lalu **Deploy from repo**.
+2. Isi Repository `dekca445/kakaoscan`, Branch `main`, Main file path `app.py`, dan App URL `kakaoscan`. Formulir menyatakan **Domain is available** pada saat pemeriksaan; ini belum merupakan URL aplikasi aktif atau jaminan nama tetap tersedia.
+3. Buka **Advanced settings**. Versi default yang terlihat pada sesi ini adalah **3.14**, sehingga jangan mengandalkan default. Pilih **3.11**, konfirmasi nilai yang ditampilkan, lalu **Save**. Secrets tetap kosong.
+4. Formulir belum dapat memverifikasi repository/branch/file dan tombol Deploy menjadi nonaktif. Periksa koneksi sumber, bukan mengganti nama file atau model yang sebenarnya sudah benar.
+5. Pada workspace **dekca445**, buka menu akun → **Settings** → **Linked accounts**. Bagian **Source control** menunjukkan login GitHub `dekca445`, tetapi bagian **Private access** menyatakan Streamlit belum memiliki akses ke repositori privat akun tersebut.
+6. Pilih **Connect here** untuk membuka halaman permintaan izin GitHub. Halaman menampilkan **Streamlit is requesting additional permissions**, permintaan akses **Repositories: Public and private**, serta tombol **Authorize streamlit** dan **Cancel**.
+
+**Titik persetujuan pemilik akun:** permintaan tambahan ini mencakup akses repositori publik dan privat akun, bukan pembatasan hanya ke `kakaoscan`. Agent belum menekan Authorize. Pemilik akun perlu meninjau izin tersebut dan, bila setuju, menekan **Authorize streamlit**. Jangan membuat repositori publik sebagai jalan pintas tanpa persetujuan pemilik.
+
+Sesudah otorisasi selesai dan kembali ke Streamlit, pilih kembali workspace `dekca445`, lalu periksa/isi ulang repository `dekca445/kakaoscan`, branch `main`, file `app.py`, subdomain yang tersedia, serta Python **3.11**. Formulir dapat direset setelah perpindahan workspace atau proses koneksi akun. Jalankan build hanya setelah repository berhasil terbaca; lanjutkan pengujian klasifikasi cloud dan pengaturan akses publik sesuai bagian 5–6.
+
+Password, kode verifikasi, token, dan nilai OAuth sementara tidak disalin ke dokumentasi atau perlu dikirim lewat chat. Pada titik ini **build belum dimulai, belum ada URL publik aktif, dan belum ada hasil uji klasifikasi cloud**.
