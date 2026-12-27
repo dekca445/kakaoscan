@@ -2,6 +2,8 @@
 
 Aplikasi Streamlit untuk identifikasi awal kondisi visual buah kakao dengan **MobileNetV2 Fine-Tuning + StandardScaler + SVM**. Model aktif berasal dari ZIP yang dipilih pengguna. Aplikasi tidak melakukan training saat dibuka dan tidak menggunakan model lama di repositori teman.
 
+Baru clone proyek ini? Ikuti [panduan instalasi dan menjalankan KakaoScan di lokal](docs/PANDUAN_LOKAL.md), mulai dari Git/Python, virtual environment, dependency, sampai pemeriksaan contoh. Tersedia langkah Windows PowerShell dan Linux.
+
 ## Fitur
 
 - Enam menu: Beranda, Deteksi Buah, Edukasi Kakao, Riwayat Deteksi, Evaluasi Model, dan Tentang Kami.
