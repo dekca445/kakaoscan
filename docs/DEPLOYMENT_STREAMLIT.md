@@ -6,7 +6,7 @@ Dokumen ini mencatat persiapan dan pelaksanaan deployment dari folder `D:\Semest
 
 Target: **Streamlit Community Cloud**, aplikasi untuk diakses publik, sumber disimpan pada repositori privat [dekca445/kakaoscan](https://github.com/dekca445/kakaoscan). Entry point: **app.py**. Branch: **main**. Python yang dipilih saat membuat aplikasi: **3.11**.
 
-Status sesi deployment: **repositori GitHub privat sudah dibuat; aplikasi belum online**. URL publik, commit sumber, hasil build, dan pemeriksaan cloud dicatat setelah tersedia.
+Status sesi deployment: **sumber telah dikirim ke GitHub; menunggu login Streamlit, aplikasi belum online**. Commit sumber awal: `9d95c6d5e4316ec29880942e7e9329fdb619ee67`. URL publik, hasil build, dan pemeriksaan cloud dicatat setelah tersedia.
 
 ## 2. Memeriksa versi aplikasi
 
@@ -35,6 +35,10 @@ tensorflow-cpu==2.20.0; sys_platform == "linux"
 Paket CPU di Linux menyediakan modul TensorFlow yang sama untuk interpreter TFLite tanpa paket GPU yang tidak dibutuhkan aplikasi. Bobot, preprocessing, perhitungan SVM, urutan kelas, dan skor tidak diubah. Hasil klasifikasi tetap harus diuji lagi pada cloud setelah build.
 
 Versi tujuh dependency awal dan paket `tensorflow-cpu==2.20.0` telah diperiksa pada PyPI: tersedia wheel untuk Python 3.11/Linux. Bukti pemeriksaan lokal: `artifacts/deployment/dependency_preflight.json`. Ini belum membuktikan build atau inferensi Linux berhasil.
+
+Resolver `pip` juga dijalankan dalam mode **dry-run** terhadap wheel Linux x86_64/Python 3.11. Resolusi selesai tanpa konflik pada sesi ini; tidak memasang wheel Linux ke environment Windows. Laporan lokal: `artifacts/deployment/linux_dependency_resolution.json`, log: `linux_dependency_resolution.log`. Environment marker dependency teratas dievaluasi untuk Linux sebelum dry-run; hasil ini tetap tidak menggantikan eksekusi pada Linux.
+
+Workflow `.github/workflows/verify-deployment.yml` disiapkan untuk pemeriksaan Linux sebenarnya di GitHub Actions (Ubuntu 22.04, Python 3.11). Workflow memasang requirements runtime/dev, menjalankan `pip check`, seluruh tes, dan harness motion. Pemicu bersifat manual (**workflow_dispatch**) agar perubahan dokumentasi tidak menjalankan tes ulang secara otomatis. Hasil run dicatat setelah tersedia.
 
 Tidak memerlukan `packages.txt` untuk alur runtime saat ini: video sudah berupa MP4 siap tayang, sehingga FFmpeg tidak dijalankan oleh aplikasi. Tidak memerlukan API key atau `secrets.toml` untuk klasifikasi model lokal.
 
@@ -72,6 +76,7 @@ Langkah berikut merupakan panduan untuk dijalankan; hasil aktual ditambahkan pad
 6. Buka **Advanced settings** dan pilih **Python 3.11**. Tidak perlu memasukkan secrets untuk versi ini.
 7. Pilih subdomain yang masih tersedia, kemudian jalankan deployment.
 8. Tunggu instalasi dependency dan startup. Baca build/runtime log jika gagal; jangan menganggap selesai hanya karena tombol Deploy sudah ditekan.
+9. Karena repositori sumber privat, periksa **App settings → Sharing** setelah build. Untuk membagikan aplikasi secara publik, pilih **This app is public and searchable**, lalu periksa akses tanpa sesi pemilik. Sumber GitHub tetap privat. Pengaturan berbagi aplikasi belum dijalankan pada tahap persiapan ini.
 
 Pemilihan Python dilakukan pada Advanced settings; `runtime.txt` tidak dipakai untuk mengatur versi Python Community Cloud.
 
@@ -106,7 +111,9 @@ Riwayat pemeriksaan bersifat sementara per sesi. Jangan mengandalkan riwayat bro
 | Inisialisasi Git | `git init -b main` selesai; daftar berkas deployment telah masuk staging |
 | Memeriksa akun Streamlit | Halaman meminta sign-in; belum ada sesi login pada browser yang digunakan |
 | Membuat repositori | Selesai: `https://github.com/dekca445/kakaoscan`, privat |
-| Push branch main | Disiapkan; hasil dicatat setelah perintah selesai |
+| Push branch main | Selesai; commit lokal dan remote sama: `9d95c6d5e4316ec29880942e7e9329fdb619ee67` |
+| Resolver wheel Linux | Dry-run selesai tanpa konflik; tidak sama dengan instalasi/eksekusi Linux |
+| GitHub Actions Linux | Workflow disiapkan; hasil run dicatat setelah tersedia |
 | Build Community Cloud | Belum dijalankan |
 | Uji klasifikasi cloud | Belum dijalankan |
 | URL publik | Belum tersedia |
@@ -116,5 +123,6 @@ Riwayat pemeriksaan bersifat sementara per sesi. Jangan mengandalkan riwayat bro
 - [Deployment Community Cloud: repository, entry point, dan Advanced settings](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy)
 - [Dependency dan environment aplikasi](https://docs.streamlit.io/deploy/concepts/dependencies)
 - [Batas platform dan akses repositori privat](https://docs.streamlit.io/deploy/streamlit-community-cloud/status)
+- [Mengatur akses aplikasi publik/privat](https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app)
 
 Referensi diperiksa pada sesi persiapan deployment ini. Dokumentasi layanan dapat berubah; cocokkan label tombol dengan halaman yang benar-benar tampil.
