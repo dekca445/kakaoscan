@@ -1,6 +1,34 @@
 /* Revision 03: fewer controls, direct choices, and contextual copy. */
 /* The app has its own navigation; Cloud's floating toolbar must not cover it. */
 header[data-testid='stHeader'] { display: none !important; }
+/* Keep the wordmark and tagline on the same text origin at every breakpoint. */
+.st-key-desktop_brand { --brand-icon-width: 30px; --brand-gap: 9px; }
+.st-key-mobile_brand { --brand-icon-width: 29px; --brand-gap: 7px; }
+.st-key-desktop_brand button, .st-key-mobile_brand button {
+  justify-content: flex-start !important;
+  padding: 0 !important;
+  gap: var(--brand-gap) !important;
+}
+.st-key-desktop_brand button::before, .st-key-mobile_brand button::before {
+  width: var(--brand-icon-width) !important;
+  flex: 0 0 var(--brand-icon-width);
+}
+.st-key-desktop_brand button > div, .st-key-mobile_brand button > div {
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-start !important;
+}
+.st-key-desktop_brand .brand-caption, .st-key-mobile_brand .brand-caption {
+  margin-left: calc(var(--brand-icon-width) + var(--brand-gap)) !important;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.st-key-desktop_brand .brand-caption { font-size: 6px; }
+.st-key-mobile_brand .brand-caption { font-size: 5.5px; }
+@media (max-width: 440px) {
+  .st-key-mobile_brand { --brand-icon-width: 23px; }
+  .st-key-mobile_brand .brand-caption { font-size: 4.6px; }
+}
 .st-key-mobile_menu_items { min-width: 240px; max-width: calc(100vw - 48px); gap: 6px !important; flex-direction: column !important; }
 .st-key-mobile_menu_items button { justify-content: flex-start; min-height: 46px !important; width: 100%; }
 .st-key-mobile_menu_items button p { font-size: 14px !important; text-align: left; }
